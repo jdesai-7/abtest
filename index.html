@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB LedgerWorks — Your Extended Global Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* ═══════════════════════════════════════════════
+     DESIGN TOKENS — derived from the AB LedgerWorks logo
+     Navy:  #1B2C5E  (the deep "A" letterform blue)
+     Gold:  #C9A84C  (the warm "B" letterform gold)
+     Silver:#8C9BB5  (the wordmark grey)
+     White, Off-white, Light greys for backgrounds
+  ═══════════════════════════════════════════════ */
+  :root {
+    /* Core palette */
+    --navy:         #1B2C5E;
+    --navy-deep:    #111E42;
+    --navy-mid:     #213570;
+    --navy-light:   #2B4494;
+    --gold:         #C9A84C;
+    --gold-light:   #DFC070;
+    --gold-dark:    #A8882E;
+    --gold-glow:    rgba(201,168,76,0.15);
+    --gold-glow-md: rgba(201,168,76,0.25);
+    --silver:       #8C9BB5;
+    --silver-light: #B8C4D8;
+
+    /* Neutrals */
+    --white:        #FFFFFF;
+    --off-white:    #F7F8FC;
+    --grey-50:      #F4F6FA;
+    --grey-100:     #EDF0F7;
+    --grey-200:     #D8DDEC;
+    --grey-300:     #B8C2D8;
+    --grey-400:     #8C9BB5;
+    --grey-600:     #4A5578;
+    --grey-800:     #2A3355;
+
+    /* Typography */
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-sm:    0 1px 4px rgba(27,44,94,0.08);
+    --shadow-md:    0 4px 20px rgba(27,44,94,0.14);
+    --shadow-lg:    0 12px 40px rgba(27,44,94,0.20);
+    --shadow-gold:  0 8px 30px rgba(201,168,76,0.30);
+    --shadow-card:  0 2px 12px rgba(27,44,94,0.10);
+
+    /* Shape */
+    --radius:       12px;
+    --radius-lg:    20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 100px 0; }
+
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 28px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  }
+
+  .section-title {
+    font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--navy); line-height: 1.15; margin-bottom: 20px;
+    font-weight: 800; letter-spacing: -0.03em;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--grey-600); line-height: 1.8; max-width: 560px;
+  }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 8px; font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: all 0.25s ease; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy-deep); box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    transform: translateY(-2px); box-shadow: var(--shadow-gold);
+  }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1.5px solid var(--grey-200);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-glow); }
+  .btn-outline-white {
+    background: transparent; color: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+  .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .btn-white { background: var(--white); color: var(--navy); }
+  .btn-white:hover { background: var(--grey-50); transform: translateY(-2px); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+  .fade-in-right { opacity: 0; transform: translateX(30px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+  .delay-1 { transition-delay: 0.10s; } .delay-2 { transition-delay: 0.20s; }
+  .delay-3 { transition-delay: 0.30s; } .delay-4 { transition-delay: 0.40s; }
+  .delay-5 { transition-delay: 0.50s; } .delay-6 { transition-delay: 0.60s; }
+
+  /* ─── SCROLL PROGRESS ─── */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    z-index: 200; width: 0%; transition: width 0.1s;
+  }
+
+  /* ═══════════════════════════════════════════════
+     NAVBAR — UNIFIED HEADER
+  ═══════════════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    background: var(--white);
+    box-shadow: 0 1px 16px rgba(27,44,94,0.08);
+    border-bottom: 1px solid var(--grey-100);
+    transition: all 0.3s ease;
+  }
+
+  nav.scrolled {
+    padding: 12px 0;
+    box-shadow: 0 2px 24px rgba(27,44,94,0.12);
+    border-bottom: 1px solid var(--grey-200);
+  }
+
+  nav .container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  /* ─── LOGO ─── */
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    flex-shrink: 0;
+    order: 1;
+  }
+
+  .nav-logo-img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .nav-logo-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .nav-logo-name span {
+    color: var(--gold);
+  }
+
+  .nav-logo-tagline {
+    font-size: 0.55rem;
+    color: var(--grey-400);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* ─── NAVIGATION LINKS ─── */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    list-style: none;
+    flex: 1;
+    justify-content: center;
+    order: 2;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-item > a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--grey-600);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    position: relative;
+  }
+
+  .nav-item > a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+  }
+
+  .nav-item > a:hover {
+    color: var(--navy);
+  }
+
+  .nav-item > a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .nav-item > a.active {
+    color: var(--gold-dark);
+  }
+
+  .nav-item > a.active::after {
+    transform: scaleX(1);
+  }
+
+  /* ─── DROPDOWN TOGGLE ─── */
+  .dropdown-toggle {
+    position: relative;
+    padding-right: 14px;
+  }
+
+  .dropdown-toggle::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--grey-600);
+    transition: transform 0.3s ease, border-top-color 0.2s ease;
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .nav-item:hover > a.dropdown-toggle::before {
+    transform: translateY(-50%) rotate(180deg);
+    border-top-color: var(--gold);
+    opacity: 1;
+  }
+
+  /* Ensure dropdown-toggle doesn't have the underline bar */
+  .nav-item > a.dropdown-toggle::after {
+    display: none;
+  }
+
+  /* ─── DROPDOWN MENU ─── */
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: -12px;
+    min-width: 280px;
+    background: var(--white);
+    border: 1px solid var(--grey-100);
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(27,44,94,0.15);
+    margin-top: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    z-index: 101;
+  }
+
+  .nav-item:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 11px 18px;
+    color: var(--grey-600);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border-left: 2px solid transparent;
+  }
+
+  .dropdown-menu a:hover {
+    background: var(--grey-50);
+    color: var(--navy);
+    border-left-color: var(--gold);
+    padding-left: 20px;
+  }
+
+  .dropdown-menu .dropdown-title {
+    padding: 12px 18px 8px;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--grey-100);
+  }
+
+  /* ─── CTA BUTTON ─── */
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+    order: 3;
+  }
+
+  /* ─── HAMBURGER MENU (Mobile) ─── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+    order: 3;
+    margin-left: auto;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--navy);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  .hamburger.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ─── MOBILE MENU ─── */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 62px;
+    left: 0;
+    right: 0;
+    background: var(--navy-deep);
+    flex-direction: column;
+    gap: 0;
+    z-index: 99;
+    max-height: calc(100vh - 62px);
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+
+  .mobile-menu.active {
+    display: flex;
+  }
+
+  .mobile-menu > a,
+  .mobile-menu .mobile-dropdown-toggle {
+    padding: 14px 24px;
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(201,168,76,0.1) !important;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .mobile-menu > a:hover,
+  .mobile-menu .mobile-dropdown-toggle:hover {
+    background: rgba(201,168,76,0.1);
+    color: var(--white);
+  }
+
+  .mobile-dropdown-menu {
+    display: none;
+    flex-direction: column;
+    background: rgba(0,0,0,0.2);
+  }
+
+  .mobile-dropdown-menu.active {
+    display: flex;
+  }
+
+  .mobile-dropdown-menu a {
+    padding: 11px 40px;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(201,168,76,0.05);
+  }
+
+  .mobile-dropdown-menu a:hover {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav .container {
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: none;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    .nav-cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav {
+      padding: 10px 0;
+    }
+
+    .nav-logo-img {
+      height: 36px;
+    }
+
+    nav .container {
+      padding: 0 16px;
+    }
+  }
+
+  /* ═══════════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════════ */
+  #hero {
+    min-height: 100vh; background: var(--navy-deep);
+    display: flex; align-items: center; position: relative; overflow: hidden;
+    padding: 120px 0 80px;
+  }
+
+  /* Subtle diagonal gold lines — nod to the globe arc in the logo */
+  .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 80% 70% at 65% 50%, black 20%, transparent 100%);
+  }
+  /* Diagonal accent line — nod to the globe arc */
+  .hero-arc {
+    position: absolute; right: 8%; top: 10%;
+    width: 560px; height: 560px;
+    border: 1.5px solid rgba(201,168,76,0.10);
+    border-radius: 50%;
+    animation: arcSpin 40s linear infinite;
+  }
+  .hero-arc-2 {
+    position: absolute; right: 12%; top: 14%;
+    width: 420px; height: 420px;
+    border: 1px solid rgba(201,168,76,0.07);
+    border-radius: 50%;
+    animation: arcSpin 55s linear infinite reverse;
+  }
+  @keyframes arcSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+  .hero-orb-1 {
+    width: 520px; height: 520px;
+    background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 70%);
+    top: -120px; right: 4%;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb-2 {
+    width: 360px; height: 360px;
+    background: radial-gradient(circle, rgba(27,44,94,0.8) 0%, transparent 70%);
+    bottom: -80px; left: -80px;
+    animation: orbFloat 11s ease-in-out infinite reverse;
+  }
+  .hero-orb-3 {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    top: 35%; left: 38%;
+    animation: orbFloat 14s ease-in-out infinite 2s;
+  }
+  @keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1);} 50%{transform:translateY(-28px) scale(1.04);} }
+
+  .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.30);
+    color: var(--gold-light); padding: 7px 16px; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+  .hero-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    color: var(--white); line-height: 1.1; margin-bottom: 20px; letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+  .hero-headline em { color: var(--gold-light); font-style: italic; }
+
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    line-height: 1.8; max-width: 480px; margin-bottom: 36px; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-stats {
+    display: flex; gap: 28px; margin-top: 52px; padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap;
+  }
+  .hero-stat-value {
+    font-family: var(--font-display); font-size: 2rem; color: var(--white);
+    line-height: 1; margin-bottom: 4px;
+  }
+  .hero-stat-value span { color: var(--gold-light); }
+  .hero-stat-label { font-size: 0.76rem; color: rgba(255,255,255,0.45); font-weight: 500; letter-spacing: 0.04em; }
+
+  /* Hero visual — financial card */
+  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+  .hero-card-wrap { position: relative; width: 100%; max-width: 400px; }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 20px; padding: 28px;
+    backdrop-filter: blur(12px);
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+  @keyframes cardFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+
+  .hero-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .hero-card-title { color: rgba(255,255,255,0.9); font-weight: 600; font-size: 0.9rem; }
+  .hero-card-badge {
+    background: rgba(201,168,76,0.18); color: var(--gold-light);
+    font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 100px;
+  }
+  .hero-chart { display: flex; align-items: flex-end; gap: 8px; height: 80px; margin-bottom: 20px; }
+  .hero-bar {
+    flex: 1; border-radius: 6px 6px 0 0;
+    background: linear-gradient(to top, var(--gold-dark), rgba(201,168,76,0.25));
+    transform-origin: bottom; animation: barGrow 1.5s ease-out forwards;
+  }
+  @keyframes barGrow { from{transform:scaleY(0);} to{transform:scaleY(1);} }
+  .hero-bar:nth-child(1){height:40%;animation-delay:0.1s;}
+  .hero-bar:nth-child(2){height:65%;animation-delay:0.2s;}
+  .hero-bar:nth-child(3){height:50%;animation-delay:0.3s;}
+  .hero-bar:nth-child(4){height:80%;animation-delay:0.4s;}
+  .hero-bar:nth-child(5){height:60%;animation-delay:0.5s;}
+  .hero-bar:nth-child(6){height:92%;animation-delay:0.6s;background:linear-gradient(to top,var(--gold),rgba(201,168,76,0.35));}
+
+  .hero-card-metric { display: flex; justify-content: space-between; align-items: center; }
+  .hero-card-metric-val { font-family: var(--font-display); color: var(--white); font-size: 1.6rem; }
+  .hero-card-metric-change {
+    color: var(--gold-light); font-size: 0.8rem; font-weight: 700;
+    background: rgba(201,168,76,0.15); padding: 4px 10px; border-radius: 100px;
+  }
+  .hero-floating-badge {
+    position: absolute; background: rgba(17,30,66,0.85); backdrop-filter: blur(12px);
+    border: 1px solid rgba(201,168,76,0.22); border-radius: 14px;
+    padding: 12px 18px; display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.9); font-size: 0.8rem; font-weight: 600; white-space: nowrap;
+  }
+  .hero-fb-1 { top: -20px; right: -30px; animation: cardFloat 7s ease-in-out infinite 1s; }
+  .hero-fb-2 { bottom: -16px; left: -30px; animation: cardFloat 7s ease-in-out infinite 2s; }
+  .hero-fb-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+  }
+  .hero-fb-icon.gold  { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); }
+  .hero-fb-icon.navy  { background: var(--navy-mid); border: 1px solid rgba(201,168,76,0.3); }
+
+  /* ═══════════════════════════════════════════════
+     MARQUEE
+  ═══════════════════════════════════════════════ */
+  .marquee-section {
+    background: var(--navy-mid);
+    padding: 18px 0; overflow: hidden;
+    border-top: 1px solid rgba(201,168,76,0.12);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .marquee-track {
+    display: flex; gap: 60px; animation: marquee 28s linear infinite; white-space: nowrap;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  @keyframes marquee { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  .marquee-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.45); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.09em; text-transform: uppercase; flex-shrink: 0;
+  }
+  .marquee-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); opacity: 0.7; }
+
+  /* ═══════════════════════════════════════════════
+     SERVICES
+  ═══════════════════════════════════════════════ */
+  #services { background: var(--off-white); }
+  .services-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; margin-bottom: 64px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .service-card {
+    background: var(--white); border-radius: var(--radius); padding: 28px;
+    border: 1px solid var(--grey-200); transition: all 0.3s ease;
+    position: relative; overflow: hidden; cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 18px; transition: background 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  }
+  .service-card-title { font-weight: 700; font-size: 0.95rem; color: var(--navy); margin-bottom: 8px; }
+  .service-card-desc { font-size: 0.82rem; color: var(--grey-600); line-height: 1.65; }
+
+  /* Last service card — standalone */
+  .services-extra { margin-top: 20px; max-width: 380px; }
+
+  /* ═══════════════════════════════════════════════
+     WHY US
+  ═══════════════════════════════════════════════ */
+  #why-us { background: var(--white); }
+  .why-us-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+
+  .why-card {
+    padding: 32px; border-radius: var(--radius);
+    border: 1px solid var(--grey-200); transition: all 0.3s; position: relative;
+  }
+  .why-card:hover {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(201,168,76,0.04), rgba(201,168,76,0.01));
+    box-shadow: var(--shadow-md);
+  }
+  .why-icon { font-size: 1.6rem; margin-bottom: 16px; }
+  .why-card-num {
+    position: absolute; top: 24px; right: 24px; font-family: var(--font-display);
+    font-size: 2.5rem; color: var(--grey-100); font-style: italic; line-height: 1;
+    transition: color 0.3s;
+  }
+  .why-card:hover .why-card-num { color: rgba(201,168,76,0.12); }
+  .why-card-title { font-weight: 700; font-size: 1rem; color: var(--navy); margin-bottom: 10px; }
+  .why-card-desc { font-size: 0.84rem; color: var(--grey-600); line-height: 1.7; }
+
+  /* ═══════════════════════════════════════════════
+     WHY OUTSOURCING
+  ═══════════════════════════════════════════════ */
+  #why-outsource { background: var(--navy-deep); overflow: hidden; position: relative; }
+  .why-outsource-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .why-outsource-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .why-outsource-left .section-label { color: var(--gold-light); }
+  .why-outsource-left .section-label::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .why-outsource-left .section-title { color: var(--white); }
+  .why-outsource-left .section-subtitle { color: rgba(255,255,255,0.55); max-width: 460px; }
+
+  .outsource-list { margin-top: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .outsource-item { display: flex; align-items: flex-start; gap: 16px; }
+  .outsource-check {
+    width: 32px; height: 32px; min-width: 32px; border-radius: 50%;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light); font-size: 0.7rem; margin-top: 2px;
+  }
+  .outsource-item-title { font-weight: 600; color: var(--white); font-size: 0.95rem; margin-bottom: 4px; }
+  .outsource-item-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.65; }
+
+  .why-outsource-right { display: flex; flex-direction: column; gap: 20px; }
+  .outsource-stat-card {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius); padding: 28px 32px;
+    transition: all 0.3s; backdrop-filter: blur(4px);
+  }
+  .outsource-stat-card:hover {
+    border-color: rgba(201,168,76,0.28);
+    background: rgba(201,168,76,0.05);
+  }
+  .outsource-stat-num {
+    font-family: var(--font-display); font-size: 3rem;
+    color: var(--gold-light); line-height: 1; margin-bottom: 6px;
+  }
+  .outsource-stat-label { color: rgba(255,255,255,0.75); font-size: 0.88rem; font-weight: 500; }
+  .outsource-stat-desc { color: rgba(255,255,255,0.4); font-size: 0.78rem; margin-top: 4px; }
+
+  .outsource-insight {
+    background: rgba(201,168,76,0.10);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: var(--radius); padding: 22px 28px;
+  }
+  .outsource-insight-label { color: var(--gold-light); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .outsource-insight p { color: rgba(255,255,255,0.7); font-size: 0.84rem; line-height: 1.7; }
+
+  /* ═══════════════════════════════════════════════
+     TOOLS
+  ═══════════════════════════════════════════════ */
+  #tools { background: var(--off-white); }
+  .tools-header { text-align: center; margin-bottom: 56px; }
+  .tools-header .section-label { justify-content: center; }
+  .tools-header .section-subtitle { margin: 0 auto; text-align: center; }
+
+  .tools-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tool-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 24px 16px; display: flex; flex-direction: column;
+    align-items: center; gap: 12px; border: 1px solid var(--grey-200);
+    transition: all 0.3s; cursor: default;
+  }
+  .tool-card:hover {
+    border-color: var(--gold); transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+  .tool-logo { font-size: 1.8rem; }
+  .tool-name { font-size: 0.75rem; font-weight: 700; color: var(--navy); text-align: center; letter-spacing: 0.02em; }
+  .tool-tagline { text-align: center; margin-top: 40px; color: var(--grey-600); font-size: 0.9rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .tool-tagline strong { color: var(--navy); }
+
+  /* ═══════════════════════════════════════════════
+     CTA SECTION
+  ═══════════════════════════════════════════════ */
+  #cta {
+    background: linear-gradient(140deg, var(--navy-deep) 0%, var(--navy) 55%, #1e3272 100%);
+    position: relative; overflow: hidden;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(201,168,76,0.07) 1.5px, transparent 1.5px);
+    background-size: 30px 30px;
+  }
+  /* Gold diagonal accent stripe */
+  .cta-stripe {
+    position: absolute; top: 0; right: 0; bottom: 0; width: 3px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.4;
+  }
+  .cta-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .cta-left .section-label { color: var(--gold-light); }
+  .cta-left .section-label::before { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+  .cta-left h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--white); line-height: 1.15; margin-bottom: 16px; }
+  .cta-left p { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.75; margin-bottom: 32px; }
+  .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .cta-right {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.18);
+    border-radius: 20px; padding: 36px; backdrop-filter: blur(10px);
+  }
+  .cta-form-title { color: var(--white); font-weight: 700; font-size: 1.05rem; margin-bottom: 24px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; color: rgba(255,255,255,0.7); font-size: 0.78rem; font-weight: 600; margin-bottom: 6px; letter-spacing: 0.02em; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 12px 16px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; color: var(--white); font-family: var(--font-body);
+    font-size: 0.88rem; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus, .form-group select:focus { border-color: rgba(201,168,76,0.5); }
+  .form-group select { appearance: none; }
+  .form-group select option { background: var(--navy-deep); color: var(--white); }
+  .cta-form-submit {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+    color: var(--navy-deep); border: none; border-radius: 8px;
+    font-family: var(--font-body); font-weight: 700; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.25s; margin-top: 8px;
+    box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+  }
+  .cta-form-submit:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+
+  /* ═══════════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════════ */
+  footer {
+    background: var(--navy-deep); padding: 72px 0 32px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  
+  /* Footer Logo Text */
+  .footer-logo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .footer-logo-name {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+  .footer-logo-name span {
+    color: var(--gold);
+  }
+  .footer-logo-tagline {
+    font-size: 0.5rem;
+    color: var(--grey-400);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    line-height: 1;
+  }
+  
+  .footer-brand-desc { color: rgba(255,255,255,0.45); font-size: 0.84rem; line-height: 1.75; max-width: 280px; margin-bottom: 28px; }
+  .footer-social { display: flex; gap: 10px; }
+  .footer-social a {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem;
+    transition: all 0.25s;
+  }
+  .footer-social a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+  .footer-col-title { color: var(--white); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 20px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.84rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  
+  /* Contact Items with Font Awesome Icons */
+  .footer-contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .contact-icon { 
+    color: var(--gold);
+    flex-shrink: 0;
+    font-size: 1rem;
+    width: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .footer-contact-item span, .footer-contact-item a { color: rgba(255,255,255,0.65); font-size: 0.84rem; line-height: 1.5; text-decoration: none; transition: color 0.2s; }
+  .footer-contact-item a:hover { color: var(--gold-light); }
+  
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+  .footer-credit { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+  .footer-credit a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-credit a:hover { color: var(--gold-light); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+  }
+  @media (max-width: 768px) {
+    .section { padding: 72px 0; }
+    .hero-content { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .services-intro { grid-template-columns: 1fr; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .why-us-grid { grid-template-columns: 1fr; }
+    .why-outsource-inner { grid-template-columns: 1fr; gap: 48px; }
+    .cta-inner { grid-template-columns: 1fr; gap: 40px; }
+    .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-brand-desc { max-width: 100%; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .hero-stats { gap: 20px; }
+    .nav-logo-tagline { display: none; }
+  }
+  @media (max-width: 480px) {
+    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-headline { font-size: 2.4rem; }
+    .hero-actions { flex-direction: column; }
+    .cta-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <!-- Logo + Company Name -->
+    <a href="index.html" class="nav-logo">
+      <img src="34b12b28-566f-4513-b6c0-0e532e18e78f.jpg" alt="AB LedgerWorks" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">AB <span>LedgerWorks</span></div>
+        <div class="nav-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="index.html">Home</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="about.html">About Us</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="services.html" class="dropdown-toggle">Services</a>
+        <div class="dropdown-menu">
+          <div class="dropdown-title">Core Services</div>
+          <a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a>
+          <a href="services.html#svc-reporting">Financial Reporting & Compliance</a>
+          <a href="services.html#svc-cfo">Virtual CFO Services</a>
+          <a href="services.html#svc-advisory">Advisory Services</a>
+          <a href="services.html#svc-payroll">Payroll Services</a>
+          <a href="services.html#svc-analytics">Data & Business Analytics</a>
+          <a href="services.html#svc-adhoc">Adhoc Projects & Custom Engagements</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="pricing.html">Pricing</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="contact.html">Contact Us</a>
+      </li>
+    </ul>
+
+    <!-- CTA Button -->
+    <div class="nav-cta">
+      <a href="#cta" class="btn btn-primary" style="padding:10px 22px;font-size:0.82rem;">Schedule a Meeting</a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="about.html" onclick="toggleMenu()">About Us</a>
+  
+  <button class="mobile-dropdown-toggle" onclick="toggleServicesDropdown(event)">
+    Services
+    <span class="mobile-arrow" style="display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--gold);transition:transform 0.3s ease;"></span>
+  </button>
+  <div class="mobile-dropdown-menu" id="servicesDropdown">
+    <a href="services.html#svc-bookkeeping" onclick="toggleMenu()">Bookkeeping & Accounting</a>
+    <a href="services.html#svc-reporting" onclick="toggleMenu()">Financial Reporting & Compliance</a>
+    <a href="services.html#svc-cfo" onclick="toggleMenu()">Virtual CFO Services</a>
+    <a href="services.html#svc-advisory" onclick="toggleMenu()">Advisory Services</a>
+    <a href="services.html#svc-payroll" onclick="toggleMenu()">Payroll Services</a>
+    <a href="services.html#svc-analytics" onclick="toggleMenu()">Data & Business Analytics</a>
+    <a href="services.html#svc-adhoc" onclick="toggleMenu()">Adhoc Projects & Custom Engagements</a>
+  </div>
+
+  <a href="pricing.html" onclick="toggleMenu()">Pricing</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact Us</a>
+  <a href="#cta" onclick="toggleMenu()" style="background: rgba(201,168,76,0.2); color: var(--gold-light);">Schedule a Meeting →</a>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-arc"></div>
+    <div class="hero-arc-2"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="fade-in">
+        <div class="hero-badge"><div class="hero-badge-dot"></div>Your Extended Global Team</div>
+        <h1 class="hero-headline">Your Trusted <em>Offshore Finance</em> Partner</h1>
+        <p class="hero-sub">AB LedgerWorks delivers end-to-end accounting and financial services to US-based startups, SMEs, and accounting firms — with the precision of a Big 4 firm and the agility of a startup.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Schedule a Meeting
+          </a>
+          <a href="#services" class="btn btn-outline-white">Explore Services →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="fade-in delay-2">
+            <div class="hero-stat-value">50<span>+</span></div>
+            <div class="hero-stat-label">Clients Served</div>
+          </div>
+          <div class="fade-in delay-3">
+            <div class="hero-stat-value">60<span>%</span></div>
+            <div class="hero-stat-label">Avg. Cost Savings</div>
+          </div>
+          <div class="fade-in delay-4">
+            <div class="hero-stat-value">10<span>+</span></div>
+            <div class="hero-stat-label">Years of Expertise</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-in delay-2">
+        <div class="hero-card-wrap">
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="hero-card-title">Financial Overview</span>
+              <span class="hero-card-badge">▲ YTD</span>
+            </div>
+            <div class="hero-chart">
+              <div class="hero-bar"></div><div class="hero-bar"></div>
+              <div class="hero-bar"></div><div class="hero-bar"></div>
+              <div class="hero-bar"></div><div class="hero-bar"></div>
+            </div>
+            <div class="hero-card-metric">
+              <div>
+                <div style="color:rgba(255,255,255,0.45);font-size:0.72rem;margin-bottom:4px;">Net Revenue (Q4)</div>
+                <div class="hero-card-metric-val">$2.4M</div>
+              </div>
+              <div class="hero-card-metric-change">+18.2%</div>
+            </div>
+          </div>
+          <div class="hero-floating-badge hero-fb-1">
+            <div class="hero-fb-icon gold">✓</div>
+            <div>Compliance Ready</div>
+          </div>
+          <div class="hero-floating-badge hero-fb-2">
+            <div class="hero-fb-icon navy">★</div>
+            <div>99.8% Accuracy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MARQUEE ═══════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><div class="marquee-dot"></div>Bookkeeping & Accounting</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Virtual CFO Services</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Payroll Management</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Financial Reporting</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Business Analytics</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Advisory Services</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Compliance Support</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bookkeeping & Accounting</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Virtual CFO Services</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Payroll Management</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Financial Reporting</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Business Analytics</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Advisory Services</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Compliance Support</div>
+  </div>
+</div>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="services-intro">
+      <div class="fade-in-left">
+        <div class="section-label">What We Do</div>
+        <h2 class="section-title">Finance & Accounting, <br>Done Right</h2>
+      </div>
+      <div class="fade-in-right" style="padding-top:20px;">
+        <p class="section-subtitle">We are your offshore accounting partner — delivering end-to-end financial support that's cost-effective, scalable, and built on deep domain expertise. From day-to-day bookkeeping to strategic advisory, we handle the numbers so you can focus on growth.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-in delay-1">
+        <div class="service-icon">📒</div>
+        <div class="service-card-title">Bookkeeping & Accounting</div>
+        <div class="service-card-desc">Accurate, timely transaction recording, account reconciliations, and month-end close — managed by certified professionals.</div>
+      </div>
+      <div class="service-card fade-in delay-2">
+        <div class="service-icon">📊</div>
+        <div class="service-card-title">Financial Reporting & Compliance</div>
+        <div class="service-card-desc">GAAP-compliant financial statements, tax prep support, and regulatory filings to keep you audit-ready year-round.</div>
+      </div>
+      <div class="service-card fade-in delay-3">
+        <div class="service-icon">👔</div>
+        <div class="service-card-title">Virtual CFO Services</div>
+        <div class="service-card-desc">Strategic financial leadership on demand — budgeting, forecasting, cash flow management, and investor-ready reporting.</div>
+      </div>
+      <div class="service-card fade-in delay-4">
+        <div class="service-icon">🎯</div>
+        <div class="service-card-title">Advisory Services</div>
+        <div class="service-card-desc">Business structuring, financial health assessments, and growth strategy consulting backed by real data.</div>
+      </div>
+      <div class="service-card fade-in delay-5">
+        <div class="service-icon">💼</div>
+        <div class="service-card-title">Payroll Services</div>
+        <div class="service-card-desc">Timely, accurate payroll processing — multi-state, multi-entity — with tax filing and compliance management included.</div>
+      </div>
+      <div class="service-card fade-in delay-6">
+        <div class="service-icon">📈</div>
+        <div class="service-card-title">Data & Business Analytics</div>
+        <div class="service-card-desc">Transform your financial data into actionable insights with dashboards, KPI tracking, and visual analytics reporting.</div>
+      </div>
+    </div>
+    <div class="service-card services-extra fade-in">
+      <div class="service-icon">⚡</div>
+      <div class="service-card-title">Adhoc Projects</div>
+      <div class="service-card-desc">Need specialized finance support for a one-time project? We handle due diligence, audits, clean-up work, and custom builds.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY US ═══════════════ -->
+<section id="why-us" class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:580px;margin:0 auto 60px;">
+      <div class="section-label fade-in" style="justify-content:center;">Why AB LedgerWorks</div>
+      <h2 class="section-title fade-in delay-1">Built for Trust. <br>Designed to Scale.</h2>
+      <p class="section-subtitle fade-in delay-2" style="margin:0 auto;text-align:center;">Every engagement is built on transparency, precision, and a genuine commitment to your financial success.</p>
+    </div>
+    <div class="why-us-grid">
+      <div class="why-card fade-in delay-1">
+        <div class="why-card-num">01</div>
+        <div class="why-icon">💰</div>
+        <div class="why-card-title">Cost Efficiency</div>
+        <div class="why-card-desc">Save 50–70% compared to hiring full-time in-house accountants — without compromising on quality, speed, or expertise.</div>
+      </div>
+      <div class="why-card fade-in delay-2">
+        <div class="why-card-num">02</div>
+        <div class="why-icon">🎓</div>
+        <div class="why-card-title">Skilled Professionals</div>
+        <div class="why-card-desc">Our team includes CPAs, CAs, MBAs, and finance specialists with hands-on experience across US GAAP, IFRS, and global standards.</div>
+      </div>
+      <div class="why-card fade-in delay-3">
+        <div class="why-card-num">03</div>
+        <div class="why-icon">🔐</div>
+        <div class="why-card-title">Data Security & Compliance</div>
+        <div class="why-card-desc">Enterprise-grade data security, NDA-protected workflows, and SOC-compliant processes to safeguard your financial information.</div>
+      </div>
+      <div class="why-card fade-in delay-4">
+        <div class="why-card-num">04</div>
+        <div class="why-icon">📐</div>
+        <div class="why-card-title">Scalable Support</div>
+        <div class="why-card-desc">Start with what you need and scale up as you grow. Our team flexes with your business — no long-term lock-ins required.</div>
+      </div>
+      <div class="why-card fade-in delay-5">
+        <div class="why-card-num">05</div>
+        <div class="why-icon">🌐</div>
+        <div class="why-card-title">Time Zone Advantage</div>
+        <div class="why-card-desc">We overlap with US business hours and offer extended coverage, ensuring faster turnarounds and responsive communication.</div>
+      </div>
+      <div class="why-card fade-in delay-6">
+        <div class="why-card-num">06</div>
+        <div class="why-icon">✅</div>
+        <div class="why-card-title">Accuracy & Reliability</div>
+        <div class="why-card-desc">Multi-level review processes and QA protocols ensure 99.8%+ accuracy across all deliverables — every time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY OUTSOURCING ═══════════════ -->
+<section id="why-outsource" class="section">
+  <div class="why-outsource-bg"></div>
+  <div class="container">
+    <div class="why-outsource-inner">
+      <div class="why-outsource-left fade-in-left">
+        <div class="section-label">Why Outsource?</div>
+        <h2 class="section-title">The Smarter Way to <br>Run Finance</h2>
+        <p class="section-subtitle">Outsourcing your accounting and finance functions isn't just a cost-cutting strategy — it's a competitive advantage. Here's why leading businesses are making the switch.</p>
+        <div class="outsource-list">
+          <div class="outsource-item fade-in delay-1">
+            <div class="outsource-check">✓</div>
+            <div>
+              <div class="outsource-item-title">Reduce Operational Costs</div>
+              <div class="outsource-item-desc">Eliminate overhead from salaries, benefits, training, and software — redirect that capital toward growth.</div>
+            </div>
+          </div>
+          <div class="outsource-item fade-in delay-2">
+            <div class="outsource-check">✓</div>
+            <div>
+              <div class="outsource-item-title">Focus on Your Core Business</div>
+              <div class="outsource-item-desc">Free up founders and leadership from finance admin — focus on product, sales, and customers.</div>
+            </div>
+          </div>
+          <div class="outsource-item fade-in delay-3">
+            <div class="outsource-check">✓</div>
+            <div>
+              <div class="outsource-item-title">Access Expert Talent, Instantly</div>
+              <div class="outsource-item-desc">No hiring cycles. Get immediate access to accountants, analysts, and CFO-level advisors.</div>
+            </div>
+          </div>
+          <div class="outsource-item fade-in delay-4">
+            <div class="outsource-check">✓</div>
+            <div>
+              <div class="outsource-item-title">Faster Turnaround Times</div>
+              <div class="outsource-item-desc">Dedicated teams with clear SLAs ensure books are closed faster and reports delivered on time.</div>
+            </div>
+          </div>
+          <div class="outsource-item fade-in delay-5">
+            <div class="outsource-check">✓</div>
+            <div>
+              <div class="outsource-item-title">Flexibility at Every Stage</div>
+              <div class="outsource-item-desc">Whether you're a 5-person startup or a growing mid-market company, our model adapts to your needs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fade-in-right">
+        <div class="why-outsource-right">
+          <div class="outsource-stat-card">
+            <div class="outsource-stat-num">60%</div>
+            <div class="outsource-stat-label">Average Cost Reduction</div>
+            <div class="outsource-stat-desc">Compared to equivalent full-time US-based accounting staff</div>
+          </div>
+          <div class="outsource-stat-card">
+            <div class="outsource-stat-num">3×</div>
+            <div class="outsource-stat-label">Faster Month-End Close</div>
+            <div class="outsource-stat-desc">Our optimized workflows cut close cycles from weeks to days</div>
+          </div>
+          <div class="outsource-stat-card">
+            <div class="outsource-stat-num">100%</div>
+            <div class="outsource-stat-label">Dedicated to Your Success</div>
+            <div class="outsource-stat-desc">Every client gets a named account lead and direct access</div>
+          </div>
+          <div class="outsource-insight">
+            <div class="outsource-insight-label">📌 Key Insight</div>
+            <p>"Companies that outsource non-core functions grow 25% faster and are 2× more likely to exceed revenue targets." — Deloitte Global Outsourcing Survey</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TOOLS ═══════════════ -->
+<section id="tools" class="section">
+  <div class="container">
+    <div class="tools-header fade-in">
+      <div class="section-label">Technology Stack</div>
+      <h2 class="section-title">We Work With Tools <br>You Already Trust</h2>
+      <p class="section-subtitle">Seamless integration with your existing accounting platforms and business intelligence tools.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card fade-in delay-1"><div class="tool-logo">🟩</div><div class="tool-name">QuickBooks</div></div>
+      <div class="tool-card fade-in delay-2"><div class="tool-logo">🔵</div><div class="tool-name">Xero</div></div>
+      <div class="tool-card fade-in delay-3"><div class="tool-logo">🟠</div><div class="tool-name">Zoho Books</div></div>
+      <div class="tool-card fade-in delay-4"><div class="tool-logo">🔷</div><div class="tool-name">SAP</div></div>
+      <div class="tool-card fade-in delay-5"><div class="tool-logo">🟢</div><div class="tool-name">Microsoft Excel</div></div>
+      <div class="tool-card fade-in delay-6"><div class="tool-logo">🟡</div><div class="tool-name">Power BI</div></div>
+    </div>
+    <p class="tool-tagline fade-in"><strong>We work with industry-leading tools</strong> to ensure seamless integration with your existing workflows — no disruption, no learning curve.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section id="cta" class="section">
+  <div class="cta-bg"></div>
+  <div class="cta-stripe"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="cta-left fade-in-left">
+        <div class="section-label">Get Started</div>
+        <h2>Ready to Streamline Your Finance Operations?</h2>
+        <p>Book a free 30-minute consultation with our team. We'll assess your current setup and show you exactly how AB LedgerWorks can help — no obligation, no pitch decks.</p>
+        <div class="cta-actions">
+          <a href="#cta" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book a Free Consultation
+          </a>
+          <a href="mailto:hello@ableagerworks.com" class="btn btn-outline-white">Email Us →</a>
+        </div>
+        <div style="margin-top:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;">
+              <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));border:2px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:white;font-weight:700;">JK</div>
+              <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border:2px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:var(--navy-deep);font-weight:700;margin-left:-8px;">SR</div>
+              <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--navy-light),var(--navy-mid));border:2px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:0.6rem;color:white;font-weight:700;margin-left:-8px;">MT</div>
+            </div>
+            <span style="color:rgba(255,255,255,0.75);font-size:0.8rem;font-weight:500;">50+ businesses onboarded</span>
+          </div>
+          <div style="color:rgba(255,255,255,0.4);font-size:0.75rem;">
+            <span style="color:var(--gold);">★★★★★</span> 4.9/5 client rating
+          </div>
+        </div>
+      </div>
+      <div class="fade-in-right delay-2">
+        <div class="cta-right">
+          <div class="cta-form-title">📅 Request a Free Consultation</div>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Jane Smith">
+          </div>
+          <div class="form-group">
+            <label>Work Email</label>
+            <input type="email" placeholder="jane@company.com">
+          </div>
+          <div class="form-group">
+            <label>Company / Business Type</label>
+            <input type="text" placeholder="Startup / SME / Accounting Firm">
+          </div>
+          <div class="form-group">
+            <label>Service of Interest</label>
+            <select>
+              <option value="">Select a service...</option>
+              <option>Bookkeeping & Accounting</option>
+              <option>Virtual CFO Services</option>
+              <option>Payroll Services</option>
+              <option>Financial Reporting</option>
+              <option>Data & Business Analytics</option>
+              <option>Advisory Services</option>
+              <option>Adhoc Project</option>
+            </select>
+          </div>
+          <button class="cta-form-submit" onclick="handleSubmit(this)">Book My Free Consultation →</button>
+          <p style="color:rgba(255,255,255,0.35);font-size:0.72rem;margin-top:12px;text-align:center;">No spam. No sales calls unless you request one. We respond within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <!-- Company Info with Logo Text -->
+      <div>
+        <div class="footer-logo-text">
+          <div class="footer-logo-name">AB <span>LedgerWorks</span></div>
+          <div class="footer-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+        </div>
+        <p class="footer-brand-desc">Your offshore finance partner — delivering precision accounting, CFO-level advisory, and scalable financial solutions to US and global businesses.</p>
+        <div class="footer-social">
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="Twitter / X">𝕏</a>
+          <a href="#" title="Email">✉</a>
+        </div>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a></li>
+          <li><a href="services.html#svc-reporting">Financial Reporting</a></li>
+          <li><a href="services.html#svc-cfo">Virtual CFO</a></li>
+          <li><a href="services.html#svc-payroll">Payroll Services</a></li>
+          <li><a href="services.html#svc-analytics">Business Analytics</a></li>
+          <li><a href="services.html#svc-advisory">Advisory Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-envelope contact-icon"></i>
+          <a href="mailto:hello@ableagerworks.com">hello@ableagerworks.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-whatsapp contact-icon"></i>
+          <a href="https://wa.me/" target="_blank">+1 (XXX) XXX-XXXX</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-map-pin contact-icon"></i>
+          <span>Surat, India</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 AB LedgerWorks. All rights reserved.</div>
+      <div class="footer-credit">Made by <a href="https://www.jddigitalweb.in/" target="_blank">JDDigitalWeb</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = pct + '%';
+  });
+
+  // Intersection Observer
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => observer.observe(el));
+
+  // ═══════════════════════════════════════════ UNIFIED HEADER FUNCTIONS ═══════════════════════════════════════════
+  // Mobile Menu Toggle
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+  }
+
+  // Services Dropdown Toggle (Mobile)
+  function toggleServicesDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('servicesDropdown');
+    dropdown.classList.toggle('active');
+    // Rotate the arrow icon
+    const btn = event.currentTarget;
+    const arrow = btn.querySelector('.mobile-arrow');
+    if (arrow) arrow.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+
+  // Scroll effect for navbar
+  window.addEventListener('scroll', function() {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(event) {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+    
+    if (!navbar.contains(event.target) && !mobileMenu.contains(event.target) && mobileMenu.classList.contains('active')) {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    }
+  });
+
+  // Form submit
+  function handleSubmit(btn) {
+    btn.textContent = '✓ Request Sent! We\'ll be in touch within 24h';
+    btn.style.background = 'rgba(255,255,255,0.15)';
+    btn.style.color = 'var(--gold-light)';
+    btn.disabled = true;
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

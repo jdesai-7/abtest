@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — AB LedgerWorks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --navy:         #1B2C5E;
+      --navy-deep:    #111E42;
+      --navy-mid:     #213570;
+      --navy-light:   #2B4494;
+      --gold:         #C9A84C;
+      --gold-light:   #DFC070;
+      --gold-dark:    #A8882E;
+      --gold-glow:    rgba(201,168,76,0.15);
+      --gold-glow-md: rgba(201,168,76,0.25);
+      --silver:       #8C9BB5;
+      --silver-light: #B8C4D8;
+      --white:        #FFFFFF;
+      --off-white:    #F7F8FC;
+      --grey-50:      #F4F6FA;
+      --grey-100:     #EDF0F7;
+      --grey-200:     #D8DDEC;
+      --grey-300:     #B8C2D8;
+      --grey-400:     #8C9BB5;
+      --grey-600:     #4A5578;
+      --grey-800:     #2A3355;
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-serif:   'DM Serif Display', Georgia, serif;
+      --shadow-sm:    0 1px 4px rgba(27,44,94,0.08);
+      --shadow-md:    0 4px 20px rgba(27,44,94,0.14);
+      --shadow-lg:    0 12px 40px rgba(27,44,94,0.20);
+      --shadow-gold:  0 8px 30px rgba(201,168,76,0.30);
+      --shadow-card:  0 2px 12px rgba(27,44,94,0.10);
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px; font-family: var(--font-body);
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all 0.25s ease; border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy-deep); box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      transform: translateY(-2px); box-shadow: var(--shadow-gold);
+    }
+
+    /* ── Scroll Progress ── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+      z-index: 200; width: 0%; transition: width 0.1s;
+    }
+
+    /* ════════════════════════════════════════
+       NAVBAR
+    ════════════════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 18px 0; background: var(--white);
+      box-shadow: 0 1px 16px rgba(27,44,94,0.08);
+      border-bottom: 1px solid var(--grey-100);
+      transition: all 0.3s ease;
+    }
+    nav.scrolled { padding: 12px 0; box-shadow: 0 2px 24px rgba(27,44,94,0.12); border-bottom: 1px solid var(--grey-200); }
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .nav-logo { display: flex; align-items: center; gap: 14px; text-decoration: none; flex-shrink: 0; order: 1; }
+    .nav-logo-img { height: 48px; width: auto; object-fit: contain; }
+    .nav-logo-text { display: flex; flex-direction: column; gap: 0px; }
+    .nav-logo-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--navy); letter-spacing: 0.01em; line-height: 1.2; }
+    .nav-logo-name span { color: var(--gold); }
+    .nav-logo-tagline { font-size: 0.55rem; color: var(--grey-400); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; line-height: 1; }
+    .nav-links { display: flex; align-items: center; gap: 34px; list-style: none; flex: 1; justify-content: center; order: 2; }
+    .nav-item { position: relative; }
+    .nav-item > a { display: flex; align-items: center; gap: 6px; color: var(--grey-600); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s ease; position: relative; }
+    .nav-item > a::after { content: ''; position: absolute; bottom: -4px; left: 0; right: 0; height: 1.5px; background: var(--gold); transform: scaleX(0); transition: transform 0.25s ease; }
+    .nav-item > a:hover { color: var(--navy); }
+    .nav-item > a:hover::after { transform: scaleX(1); }
+    .nav-item > a.active { color: var(--gold-dark); }
+    .nav-item > a.active::after { transform: scaleX(1); }
+    .dropdown-toggle { position: relative; padding-right: 14px; }
+    .dropdown-toggle::before { content: ''; position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--grey-600); transition: transform 0.3s ease, border-top-color 0.2s ease; pointer-events: none; opacity: 0.8; }
+    .nav-item:hover > a.dropdown-toggle::before { transform: translateY(-50%) rotate(180deg); border-top-color: var(--gold); opacity: 1; }
+    .nav-item > a.dropdown-toggle::after { display: none; }
+    .dropdown-menu { position: absolute; top: 100%; left: -12px; min-width: 280px; background: var(--white); border: 1px solid var(--grey-100); border-radius: var(--radius); box-shadow: var(--shadow-lg); padding: 8px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: all 0.25s ease; z-index: 200; }
+    .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(12px); }
+    .dropdown-menu a { display: block; padding: 9px 14px; color: var(--grey-600); text-decoration: none; font-size: 0.84rem; border-radius: 6px; transition: all 0.2s; }
+    .dropdown-menu a:hover { background: var(--gold-glow); color: var(--navy); }
+    .dropdown-title { padding: 8px 14px 4px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-400); }
+    .nav-cta { order: 3; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; background: none; border: none; order: 3; margin-left: auto; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { display: none; position: fixed; top: 62px; left: 0; right: 0; background: var(--navy-deep); flex-direction: column; gap: 0; z-index: 99; max-height: calc(100vh - 62px); overflow-y: auto; padding: 20px 0; }
+    .mobile-menu.active { display: flex; }
+    .mobile-menu > a, .mobile-menu .mobile-dropdown-toggle { padding: 14px 24px; color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.9rem; font-weight: 500; border-bottom: 1px solid rgba(201,168,76,0.1) !important; transition: all 0.2s ease; display: flex; align-items: center; justify-content: space-between; background: none; border: none; cursor: pointer; width: 100%; }
+    .mobile-menu > a:hover, .mobile-menu .mobile-dropdown-toggle:hover { background: rgba(201,168,76,0.1); color: var(--white); }
+    .mobile-dropdown-menu { display: none; flex-direction: column; background: rgba(0,0,0,0.2); }
+    .mobile-dropdown-menu.active { display: flex; }
+    .mobile-dropdown-menu a { padding: 11px 40px; color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; border-bottom: 1px solid rgba(201,168,76,0.05); }
+    .mobile-dropdown-menu a:hover { background: rgba(201,168,76,0.15); color: var(--gold-light); }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 10px 0; }
+      .nav-logo-img { height: 36px; }
+      nav .container { padding: 0 16px; }
+    }
+
+    /* ════════════════════════════════════════
+       FADE-IN ANIMATIONS
+    ════════════════════════════════════════ */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .fade-in-left { opacity: 0; transform: translateX(-28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in-left.visible { opacity: 1; transform: none; }
+    .fade-in-right { opacity: 0; transform: translateX(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in-right.visible { opacity: 1; transform: none; }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+    .delay-4 { transition-delay: 0.4s; }
+
+    /* ════════════════════════════════════════
+       SECTION LABELS (shared pattern)
+    ════════════════════════════════════════ */
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold-dark);
+      margin-bottom: 14px;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 28px; height: 1.5px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    #hero {
+      min-height: 76vh;
+      background: var(--navy-deep);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 140px 0 100px;
+    }
+    .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 20%, transparent 100%);
+    }
+    .hero-arc {
+      position: absolute; right: 4%; top: 8%; width: 520px; height: 520px;
+      border: 1.5px solid rgba(201,168,76,0.07); border-radius: 50%;
+      animation: arcSpin 40s linear infinite;
+    }
+    .hero-arc-2 {
+      position: absolute; right: 10%; top: 15%; width: 380px; height: 380px;
+      border: 1px solid rgba(201,168,76,0.04); border-radius: 50%;
+      animation: arcSpin 55s linear infinite reverse;
+    }
+    @keyframes arcSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+    .hero-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,168,76,0.09) 0%, transparent 70%); top: -80px; right: 3%; animation: orbFloat 8s ease-in-out infinite; }
+    .hero-orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(27,44,94,0.7) 0%, transparent 70%); bottom: -60px; left: -60px; animation: orbFloat 10s ease-in-out infinite reverse; }
+    @keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-28px) scale(1.04)} }
+
+    /* Two-column hero layout */
+    .hero-layout {
+      position: relative; z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-inner { position: relative; }
+    .hero-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+    .hero-breadcrumb a { color: rgba(255,255,255,.38); font-size: .78rem; text-decoration: none; transition: color .2s; }
+    .hero-breadcrumb a:hover { color: var(--gold-light); }
+    .hero-breadcrumb span { color: rgba(255,255,255,.2); font-size: .78rem; }
+    .hero-breadcrumb .current { color: rgba(255,255,255,.65); font-size: .78rem; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.30);
+      color: var(--gold-light); padding: 7px 16px; border-radius: 100px;
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .hero-badge-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .hero-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(3rem, 5.5vw, 4.8rem);
+      color: var(--white); line-height: 1.05;
+      margin-bottom: 24px; letter-spacing: -0.01em;
+    }
+    .hero-headline em { color: var(--gold-light); font-style: italic; }
+    .hero-sub {
+      font-size: 1.1rem; color: rgba(255,255,255,.62);
+      line-height: 1.8; margin-bottom: 40px;
+      max-width: 520px; font-weight: 300;
+    }
+
+    /* ── Hero right: graphic wrapper ── */
+    .hero-right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ── Hero graphic ── */
+    .hero-graphic-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-svg {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      filter: drop-shadow(0 24px 48px rgba(0,0,0,0.35));
+    }
+    .svg-orbit-1 { animation: svgOrbit 30s linear infinite; transform-origin: 240px 212px; }
+    .svg-orbit-2 { animation: svgOrbit 48s linear infinite reverse; transform-origin: 240px 212px; }
+    @keyframes svgOrbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero-float-badge {
+      position: absolute;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(201,168,76,0.25);
+      backdrop-filter: blur(12px);
+      border-radius: 100px;
+      padding: 8px 16px;
+      font-size: 0.76rem; font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .hero-float-badge i { color: var(--gold-light); font-size: 0.82rem; }
+    .badge-1 { bottom: 24px; left: -20px; animation: floatBadge 5s ease-in-out infinite; }
+    .badge-2 { top: 24px; right: -10px; animation: floatBadge 5s ease-in-out infinite 2.5s; }
+    @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+    @media (max-width: 900px) {
+      .hero-layout { grid-template-columns: 1fr; gap: 48px; }
+      .hero-right { display: none; }
+    }
+
+    /* ════════════════════════════════════════
+       CONTACT INFO SECTION
+    ════════════════════════════════════════ */
+    #contact-info {
+      background: var(--grey-50);
+      padding: 88px 0;
+      border-top: 1px solid var(--grey-100);
+      border-bottom: 1px solid var(--grey-100);
+    }
+    .ci-header { text-align: center; margin-bottom: 56px; }
+    .ci-subtitle {
+      font-size: 1rem; color: var(--grey-600);
+      line-height: 1.75; margin-top: 14px;
+    }
+    .ci-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .ci-card {
+      background: var(--white);
+      border: 1px solid var(--grey-100);
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+    .ci-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .ci-card:not(.no-link):hover {
+      border-color: rgba(201,168,76,0.3);
+      box-shadow: 0 8px 32px rgba(27,44,94,0.12);
+      transform: translateY(-4px);
+    }
+    .ci-card:not(.no-link):hover::before { transform: scaleX(1); }
+    .ci-card.no-link { cursor: default; }
+    .ci-card-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-size: 1.2rem;
+      box-shadow: 0 4px 14px rgba(27,44,94,0.30);
+      flex-shrink: 0;
+      border: 1px solid rgba(201,168,76,0.18);
+    }
+    .ci-card-content { flex: 1; }
+    .ci-card-label {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--grey-400); margin-bottom: 6px;
+    }
+    .ci-card-value {
+      font-size: 0.95rem; font-weight: 700;
+      color: var(--navy); line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .ci-card-note {
+      font-size: 0.78rem; color: var(--grey-400); line-height: 1.5;
+    }
+    .ci-card-arrow {
+      align-self: flex-end;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: var(--grey-50);
+      border: 1px solid var(--grey-100);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--grey-400); font-size: 0.8rem;
+      transition: all 0.25s;
+    }
+    .ci-card:not(.no-link):hover .ci-card-arrow {
+      background: var(--gold); border-color: var(--gold);
+      color: var(--navy-deep); transform: translateX(2px);
+    }
+    .ci-card-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(34,197,94,0.07);
+      border: 1px solid rgba(34,197,94,0.18);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.76rem; font-weight: 600;
+      color: #16a34a;
+    }
+    @media (max-width: 1000px) {
+      .ci-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    }
+    @media (max-width: 560px) {
+      .ci-grid { grid-template-columns: 1fr; }
+      #contact-info { padding: 64px 0; }
+    }
+
+    /* ════════════════════════════════════════
+       PROCESS SECTION
+    ════════════════════════════════════════ */
+    #process {
+      background: var(--white);
+      padding: 88px 0;
+      border-top: 1px solid var(--grey-100);
+    }
+    .process-header { text-align: center; margin-bottom: 60px; }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy); line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px; left: calc(12.5% + 20px); right: calc(12.5% + 20px);
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--grey-200), var(--gold), var(--grey-200));
+    }
+    .process-step {
+      text-align: center; padding: 0 20px;
+      position: relative; z-index: 1;
+    }
+    .step-num {
+      width: 72px; height: 72px; border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.3rem; font-weight: 800;
+      position: relative;
+    }
+    .step-num.active {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy-deep);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.35);
+    }
+    .step-num.inactive {
+      background: var(--grey-50);
+      border: 2px solid var(--grey-200);
+      color: var(--grey-400);
+    }
+    .step-title { font-size: .92rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+    .step-desc { font-size: .82rem; color: var(--grey-600); line-height: 1.65; }
+
+    /* ════════════════════════════════════════
+       CTA STRIP
+    ════════════════════════════════════════ */
+    #cta-strip {
+      background: linear-gradient(135deg, #7a5c18 0%, #5c4010 40%, #3a2a0a 100%);
+      padding: 80px 0;
+      position: relative; overflow: hidden;
+    }
+    #cta-strip::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    /* Gold orb accent */
+    #cta-strip::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; text-align: center; }
+    .cta-inner .section-label { justify-content: center; color: var(--gold-light); margin-bottom: 16px; }
+    .cta-inner .section-label::before { background: linear-gradient(90deg, var(--gold-light), var(--gold)); }
+    .cta-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--white); line-height: 1.15;
+      margin-bottom: 16px; letter-spacing: -0.02em;
+    }
+    .cta-title em { color: var(--gold-light); font-style: italic; }
+    .cta-sub { font-size: 1rem; color: rgba(255,255,255,.65); line-height: 1.75; margin-bottom: 36px; }
+    .cta-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-outline-white {
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.88);
+      padding: 14px 28px; border-radius: 8px;
+      font-family: var(--font-body); font-size: .9rem; font-weight: 600;
+      text-decoration: none; transition: all .25s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,0.15); border-color: var(--gold-light); color: var(--gold-light); }
+
+    /* Footer gets a stronger top border to separate cleanly from CTA */
+    footer {
+      background: var(--navy-deep); padding: 72px 0 32px;
+      border-top: 3px solid var(--gold-dark);
+    }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-logo-text { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .footer-logo-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--white); letter-spacing: 0.01em; line-height: 1.2; }
+    .footer-logo-name span { color: var(--gold); }
+    .footer-logo-tagline { font-size: 0.5rem; color: var(--grey-400); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; line-height: 1; }
+    .footer-brand-desc { color: rgba(255,255,255,0.45); font-size: 0.84rem; line-height: 1.75; max-width: 280px; margin-bottom: 28px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: all 0.25s; }
+    .footer-social a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+    .footer-col-title { color: var(--white); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.84rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    .footer-contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .contact-icon { color: var(--gold); flex-shrink: 0; font-size: 1rem; width: 1rem; display: flex; align-items: center; justify-content: center; }
+    .footer-contact-item span, .footer-contact-item a { color: rgba(255,255,255,0.65); font-size: 0.84rem; line-height: 1.5; text-decoration: none; transition: color 0.2s; }
+    .footer-contact-item a:hover { color: var(--gold-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+    .footer-credit { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+    .footer-credit a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-credit a:hover { color: var(--gold-light); }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════ */
+    @media (max-width: 1000px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-info { position: static; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+      .process-steps::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      #contact-main, #process { padding: 64px 0; }
+      .contact-form-wrap { padding: 32px 24px; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-steps { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      #cta-strip { padding: 56px 0; }
+    }
+    @media (max-width: 480px) {
+      .footer-top { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ SCROLL PROGRESS ═══════════════ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <a href="index.html" class="nav-logo">
+      <img src="34b12b28-566f-4513-b6c0-0e532e18e78f.jpg" alt="AB LedgerWorks" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">AB <span>LedgerWorks</span></div>
+        <div class="nav-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li class="nav-item"><a href="index.html">Home</a></li>
+      <li class="nav-item"><a href="about.html">About Us</a></li>
+      <li class="nav-item">
+        <a href="services.html" class="dropdown-toggle">Services</a>
+        <div class="dropdown-menu">
+          <div class="dropdown-title">Core Services</div>
+          <a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a>
+          <a href="services.html#svc-reporting">Financial Reporting & Compliance</a>
+          <a href="services.html#svc-cfo">Virtual CFO Services</a>
+          <a href="services.html#svc-advisory">Advisory Services</a>
+          <a href="services.html#svc-payroll">Payroll Services</a>
+          <a href="services.html#svc-analytics">Data & Business Analytics</a>
+          <a href="services.html#svc-adhoc">Adhoc Projects & Custom Engagements</a>
+        </div>
+      </li>
+      <li class="nav-item"><a href="pricing.html">Pricing</a></li>
+      <li class="nav-item"><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#cta" class="btn btn-primary" style="padding:10px 22px;font-size:0.82rem;">Schedule a Meeting</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="about.html" onclick="toggleMenu()">About Us</a>
+  <button class="mobile-dropdown-toggle" onclick="toggleServicesDropdown(event)">
+    Services
+    <span class="mobile-arrow" style="display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--gold);transition:transform 0.3s ease;"></span>
+  </button>
+  <div class="mobile-dropdown-menu" id="servicesDropdown">
+    <a href="services.html#svc-bookkeeping" onclick="toggleMenu()">Bookkeeping & Accounting</a>
+    <a href="services.html#svc-reporting" onclick="toggleMenu()">Financial Reporting & Compliance</a>
+    <a href="services.html#svc-cfo" onclick="toggleMenu()">Virtual CFO Services</a>
+    <a href="services.html#svc-advisory" onclick="toggleMenu()">Advisory Services</a>
+    <a href="services.html#svc-payroll" onclick="toggleMenu()">Payroll Services</a>
+    <a href="services.html#svc-analytics" onclick="toggleMenu()">Data & Business Analytics</a>
+    <a href="services.html#svc-adhoc" onclick="toggleMenu()">Adhoc Projects</a>
+  </div>
+  <a href="pricing.html" onclick="toggleMenu()">Pricing</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact Us</a>
+  <a href="#cta" onclick="toggleMenu()" style="background:rgba(201,168,76,0.2);color:var(--gold-light);">Schedule a Meeting →</a>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-arc"></div>
+    <div class="hero-arc-2"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-layout">
+
+      <!-- LEFT: content -->
+      <div class="hero-inner fade-in">
+        <div class="hero-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>›</span>
+          <span class="current">Contact Us</span>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-dot"></div>
+          We respond within 24 hours
+        </div>
+        <h1 class="hero-headline">
+          Let's Start a<br><em>Conversation</em>
+        </h1>
+        <p class="hero-sub">Whether you're exploring offshore accounting solutions, need a Virtual CFO, or simply want to learn more — we'd love to hear from you.</p>
+      </div>
+
+      <!-- RIGHT: hero illustration graphic -->
+      <div class="hero-right fade-in delay-2">
+        <div class="hero-graphic-wrap">
+          <svg viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+            <defs>
+              <radialGradient id="bg-glow" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.13"/>
+                <stop offset="100%" stop-color="#C9A84C" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bg-glow2" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#2B4494" stop-opacity="0.30"/>
+                <stop offset="100%" stop-color="#1B2C5E" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="gold-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9A84C"/>
+                <stop offset="100%" stop-color="#DFC070"/>
+              </linearGradient>
+              <linearGradient id="card-g" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1e3268" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#0e1935" stop-opacity="0.99"/>
+              </linearGradient>
+              <linearGradient id="bubble-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#DFC070" stop-opacity="0.08"/>
+              </linearGradient>
+              <filter id="card-shadow" x="-15%" y="-10%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#060d1f" flood-opacity="0.6"/>
+              </filter>
+              <filter id="bubble-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.25"/>
+              </filter>
+              <clipPath id="main-clip">
+                <rect x="44" y="44" width="392" height="352" rx="22"/>
+              </clipPath>
+            </defs>
+
+            <!-- Atmosphere -->
+            <ellipse cx="240" cy="220" rx="215" ry="190" fill="url(#bg-glow)" opacity="0.9"/>
+            <ellipse cx="240" cy="220" rx="155" ry="130" fill="url(#bg-glow2)" opacity="0.5"/>
+
+            <!-- Orbit rings -->
+            <circle cx="240" cy="220" r="170" fill="none" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.09" stroke-dasharray="5 13" class="svg-orbit-1"/>
+            <circle cx="240" cy="220" r="128" fill="none" stroke="#C9A84C" stroke-width="0.5" stroke-opacity="0.06" stroke-dasharray="2 18" class="svg-orbit-2"/>
+
+            <!-- ── Main card ── -->
+            <rect x="44" y="44" width="392" height="352" rx="22" fill="url(#card-g)" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.18" filter="url(#card-shadow)"/>
+            <!-- Gold top bar -->
+            <rect x="44" y="44" width="392" height="3.5" rx="2" fill="url(#gold-g)" opacity="0.9"/>
+
+            <!-- Subtle dot-grid pattern inside card -->
+            <g clip-path="url(#main-clip)" opacity="0.06">
+              <pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+                <circle cx="12" cy="12" r="1" fill="#C9A84C"/>
+              </pattern>
+              <rect x="44" y="44" width="392" height="352" fill="url(#dots)"/>
+            </g>
+
+            <!-- ── Top header bar ── -->
+            <rect x="64" y="68" width="40" height="40" rx="10" fill="#C9A84C" fill-opacity="0.13" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.28"/>
+            <text x="84" y="93" text-anchor="middle" font-family="Georgia,serif" font-size="14" font-weight="700" fill="#DFC070">AB</text>
+            <rect x="116" y="74" width="90" height="8" rx="4" fill="#fff" fill-opacity="0.20"/>
+            <rect x="116" y="88" width="60" height="6" rx="3" fill="#C9A84C" fill-opacity="0.32"/>
+            <!-- Online dot -->
+            <circle cx="408" cy="88" r="5" fill="#22c55e">
+              <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="408" cy="88" r="11" fill="#22c55e" fill-opacity="0.10">
+              <animate attributeName="r" values="8;14;8" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="fill-opacity" values="0.12;0.02;0.12" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- Header divider -->
+            <line x1="64" y1="122" x2="416" y2="122" stroke="#C9A84C" stroke-width="0.5" stroke-opacity="0.16"/>
+
+            <!-- ═══════════════════════════════════════
+                 CONTACT ILLUSTRATION SCENE
+                 Central envelope + speech bubbles
+                 + connection nodes + message lines
+            ═══════════════════════════════════════ -->
+
+            <!-- ── Large central envelope ── -->
+            <!-- Envelope body -->
+            <rect x="165" y="178" width="150" height="106" rx="10" fill="url(#card-g)" stroke="#C9A84C" stroke-width="1.5" stroke-opacity="0.55"/>
+            <!-- Envelope flap (open, pointing up) -->
+            <polyline points="165,188 240,238 415,188" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-opacity="0.55" stroke-linejoin="round"/>
+            <!-- Envelope flap triangle (solid fill) -->
+            <polygon points="165,178 315,178 240,232" fill="#C9A84C" fill-opacity="0.12"/>
+            <polyline points="165,178 240,232 315,178" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-opacity="0.55"/>
+            <!-- Bottom fold lines -->
+            <line x1="165" y1="284" x2="222" y2="237" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.25"/>
+            <line x1="315" y1="284" x2="258" y2="237" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.25"/>
+            <!-- Gold accent dot on envelope -->
+            <circle cx="240" cy="260" r="5" fill="url(#gold-g)" opacity="0.7"/>
+
+            <!-- ── Speech bubble — top left (incoming) ── -->
+            <rect x="64" y="148" width="88" height="46" rx="12" fill="url(#bubble-g)" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.35" filter="url(#bubble-shadow)"/>
+            <!-- Bubble tail pointing right toward envelope -->
+            <polygon points="152,178 168,172 152,168" fill="#C9A84C" fill-opacity="0.15" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.30"/>
+            <!-- Text lines inside bubble -->
+            <rect x="76" y="162" width="54" height="5" rx="2.5" fill="#fff" fill-opacity="0.22"/>
+            <rect x="76" y="173" width="38" height="5" rx="2.5" fill="#C9A84C" fill-opacity="0.40"/>
+            <!-- Sender avatar -->
+            <circle cx="76" cy="164" r="0" fill="none"/>
+            <!-- Typing dots animation -->
+            <circle cx="82" cy="182" r="2.5" fill="#DFC070" fill-opacity="0.6">
+              <animate attributeName="fill-opacity" values="0.6;1;0.6" dur="1.2s" begin="0s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="92" cy="182" r="2.5" fill="#DFC070" fill-opacity="0.6">
+              <animate attributeName="fill-opacity" values="0.6;1;0.6" dur="1.2s" begin="0.4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="102" cy="182" r="2.5" fill="#DFC070" fill-opacity="0.6">
+              <animate attributeName="fill-opacity" values="0.6;1;0.6" dur="1.2s" begin="0.8s" repeatCount="indefinite"/>
+            </circle>
+
+            <!-- ── Speech bubble — top right (reply) ── -->
+            <rect x="328" y="148" width="88" height="46" rx="12" fill="url(#gold-g)" fill-opacity="0.15" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.40" filter="url(#bubble-shadow)"/>
+            <!-- Tail pointing left toward envelope -->
+            <polygon points="328,178 312,172 328,168" fill="#C9A84C" fill-opacity="0.18" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.30"/>
+            <!-- Reply text lines -->
+            <rect x="340" y="160" width="56" height="5" rx="2.5" fill="#DFC070" fill-opacity="0.55"/>
+            <rect x="340" y="171" width="40" height="5" rx="2.5" fill="#fff" fill-opacity="0.20"/>
+            <!-- Checkmark (read receipt) -->
+            <polyline points="348,183 354,189 366,178" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+            <polyline points="356,183 362,189 374,178" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+
+            <!-- ── Connection lines from bubbles to envelope ── -->
+            <line x1="152" y1="171" x2="168" y2="212" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.20" stroke-dasharray="4 6"/>
+            <line x1="328" y1="171" x2="312" y2="212" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.20" stroke-dasharray="4 6"/>
+
+            <!-- ── User avatars (bottom corners) ── -->
+            <!-- Left avatar: sender -->
+            <circle cx="84" cy="320" r="22" fill="#1e3268" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.35"/>
+            <circle cx="84" cy="312" r="9" fill="#C9A84C" fill-opacity="0.25"/>
+            <path d="M66,338 Q84,326 102,338" fill="#C9A84C" fill-opacity="0.20" stroke="none"/>
+            <!-- Right avatar: AB LedgerWorks rep -->
+            <circle cx="396" cy="320" r="22" fill="#1e3268" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.35"/>
+            <text x="396" y="325" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#DFC070">AB</text>
+
+            <!-- Avatar connection arc (dashed line underneath) -->
+            <path d="M110,326 Q240,295 370,326" fill="none" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.18" stroke-dasharray="5 8"/>
+
+            <!-- ── Bottom send button ── -->
+            <rect x="178" y="308" width="124" height="32" rx="16" fill="url(#gold-g)" opacity="0.92" filter="url(#bubble-shadow)"/>
+            <text x="240" y="328" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111E42" letter-spacing="0.08em">SEND MESSAGE  →</text>
+
+            <!-- ── Small decorative nodes ── -->
+            <!-- Node top-center (signal/broadcast) -->
+            <circle cx="240" cy="140" r="8" fill="#C9A84C" fill-opacity="0.12" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.35"/>
+            <line cx="240" cy="148" x1="240" y1="148" x2="240" y2="178" stroke="#C9A84C" stroke-width="0.8" stroke-opacity="0.22" stroke-dasharray="3 5"/>
+            <!-- Signal arcs above node -->
+            <path d="M228,135 Q240,125 252,135" fill="none" stroke="#C9A84C" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round"/>
+            <path d="M222,128 Q240,115 258,128" fill="none" stroke="#C9A84C" stroke-width="0.7" stroke-opacity="0.22" stroke-linecap="round"/>
+            <!-- Node dot -->
+            <circle cx="240" cy="140" r="3.5" fill="#DFC070" opacity="0.75"/>
+
+            <!-- Corner decorative dots -->
+            <circle cx="66"  cy="384" r="2.5" fill="#C9A84C" fill-opacity="0.42"/>
+            <circle cx="77"  cy="384" r="2.5" fill="#C9A84C" fill-opacity="0.26"/>
+            <circle cx="88"  cy="384" r="2.5" fill="#C9A84C" fill-opacity="0.13"/>
+          </svg>
+
+          <!-- Floating badges outside the card -->
+          <div class="hero-float-badge badge-1">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>100% Confidential</span>
+          </div>
+          <div class="hero-float-badge badge-2">
+            <i class="fa-solid fa-clock"></i>
+            <span>24hr Response</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT INFO ═══════════════ -->
+<section id="contact-info">
+  <div class="container">
+    <div class="ci-header fade-in">
+      <div class="section-label" style="justify-content:center;">Get In Touch</div>
+      <h2 class="section-title" style="text-align:center;">Multiple ways to <em style="color:var(--gold-dark);font-style:italic;">reach us</em></h2>
+      <p class="ci-subtitle">Choose the channel that works best for you — we're available across all of them.</p>
+    </div>
+    <div class="ci-grid">
+      <a href="mailto:hello@ableagerworks.com" class="ci-card fade-in delay-1">
+        <div class="ci-card-icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="ci-card-content">
+          <div class="ci-card-label">Email Us</div>
+          <div class="ci-card-value">hello@ableagerworks.com</div>
+          <div class="ci-card-note">We reply within 24 hours</div>
+        </div>
+        <div class="ci-card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="https://wa.me/" target="_blank" class="ci-card fade-in delay-2">
+        <div class="ci-card-icon whatsapp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </div>
+        <div class="ci-card-content">
+          <div class="ci-card-label">WhatsApp</div>
+          <div class="ci-card-value">+1 (XXX) XXX-XXXX</div>
+          <div class="ci-card-note">Quick responses during business hours</div>
+        </div>
+        <div class="ci-card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <a href="#" class="ci-card fade-in delay-3">
+        <div class="ci-card-icon linkedin">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </div>
+        <div class="ci-card-content">
+          <div class="ci-card-label">LinkedIn</div>
+          <div class="ci-card-value">AB LedgerWorks LLP</div>
+          <div class="ci-card-note">Follow us for insights &amp; updates</div>
+        </div>
+        <div class="ci-card-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+      <div class="ci-card no-link fade-in delay-4">
+        <div class="ci-card-icon office">
+          <i class="fa-solid fa-building"></i>
+        </div>
+        <div class="ci-card-content">
+          <div class="ci-card-label">Office</div>
+          <div class="ci-card-value">Surat, Gujarat, India</div>
+          <div class="ci-card-note">Serving clients across US &amp; globally</div>
+        </div>
+        <div class="ci-card-badge">
+          <div style="width:7px;height:7px;border-radius:50%;background:#22c55e;animation:pulse 2s infinite;flex-shrink:0;"></div>
+          <span>Accepting new clients</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROCESS ═══════════════ -->
+<section id="process">
+  <div class="container">
+    <div class="process-header fade-in">
+      <div class="section-label" style="justify-content:center;">How It Works</div>
+      <h2 class="section-title">From first contact to<br>full partnership</h2>
+    </div>
+
+    <div class="process-steps">
+      <div class="process-step fade-in delay-1">
+        <div class="step-num active">1</div>
+        <div class="step-title">Send Your Enquiry</div>
+        <div class="step-desc">Fill in the form above or email us directly — tell us about your business and what you need.</div>
+      </div>
+      <div class="process-step fade-in delay-2">
+        <div class="step-num active">2</div>
+        <div class="step-title">Discovery Call</div>
+        <div class="step-desc">We schedule a short call to understand your requirements, workflows, and goals in detail.</div>
+      </div>
+      <div class="process-step fade-in delay-3">
+        <div class="step-num active">3</div>
+        <div class="step-title">Custom Proposal</div>
+        <div class="step-desc">We send a tailored scope of work and pricing within 48 hours — no generic packages.</div>
+      </div>
+      <div class="process-step fade-in delay-4">
+        <div class="step-num active">4</div>
+        <div class="step-title">Onboarding & Start</div>
+        <div class="step-desc">Once you're happy, we onboard swiftly and get to work — usually within the same week.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA STRIP ═══════════════ -->
+<section id="cta-strip">
+  <div class="container">
+    <div class="cta-inner fade-in">
+      <div class="section-label">Ready to Begin?</div>
+      <h2 class="cta-title">Prefer a direct conversation?<br><em>Book a free call.</em></h2>
+      <p class="cta-sub">Schedule a no-obligation 30-minute discovery call with one of our Chartered Accountants.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-primary">
+          <i class="fa-solid fa-calendar-check"></i>
+          Schedule a Meeting
+        </a>
+        <a href="mailto:hello@ableagerworks.com" class="btn-outline-white">
+          <i class="fa-solid fa-envelope"></i>
+          Email Us Directly
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">
+          <div class="footer-logo-name">AB <span>LedgerWorks</span></div>
+          <div class="footer-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+        </div>
+        <p class="footer-brand-desc">Your offshore finance partner — delivering precision accounting, CFO-level advisory, and scalable financial solutions to US and global businesses.</p>
+        <div class="footer-social">
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="Twitter / X">𝕏</a>
+          <a href="#" title="Email">✉</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a></li>
+          <li><a href="services.html#svc-reporting">Financial Reporting</a></li>
+          <li><a href="services.html#svc-cfo">Virtual CFO</a></li>
+          <li><a href="services.html#svc-payroll">Payroll Services</a></li>
+          <li><a href="services.html#svc-analytics">Business Analytics</a></li>
+          <li><a href="services.html#svc-advisory">Advisory Services</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-envelope contact-icon"></i>
+          <a href="mailto:hello@ableagerworks.com">hello@ableagerworks.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-whatsapp contact-icon"></i>
+          <a href="https://wa.me/" target="_blank">+1 (XXX) XXX-XXXX</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-map-pin contact-icon"></i>
+          <span>Surat, India</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 AB LedgerWorks. All rights reserved.</div>
+      <div class="footer-credit">Made by <a href="https://www.jddigitalweb.in/" target="_blank">JDDigitalWeb</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = pct + '%';
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('active');
+    document.getElementById('mobileMenu').classList.toggle('active');
+  }
+  function toggleServicesDropdown(event) {
+    event.stopPropagation();
+    const dd = document.getElementById('servicesDropdown');
+    dd.classList.toggle('active');
+    const arrow = event.currentTarget.querySelector('.mobile-arrow');
+    if (arrow) arrow.style.transform = dd.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+  document.addEventListener('click', function(e) {
+    const h = document.getElementById('hamburger');
+    const m = document.getElementById('mobileMenu');
+    if (!navbar.contains(e.target) && !m.contains(e.target) && m.classList.contains('active')) {
+      h.classList.remove('active'); m.classList.remove('active');
+    }
+  });
+
+  // Fade-in on scroll
+  const observers = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  observers.forEach(el => io.observe(el));
+
+  // Service pill toggle
+  function togglePill(el) {
+    el.classList.toggle('selected');
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('formBody').style.display = 'none';
+    const s = document.getElementById('formSuccess');
+    s.style.display = 'block';
+    // animate in
+    s.style.opacity = 0;
+    setTimeout(() => { s.style.transition = 'opacity 0.5s'; s.style.opacity = 1; }, 10);
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+</body>
+</html>

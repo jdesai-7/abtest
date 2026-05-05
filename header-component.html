@@ -1,0 +1,605 @@
+<!-- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+     AB LEDGERWORKS HEADER COMPONENT
+     Copy this entire section into your new pages. It includes:
+     • Complete navbar styling (desktop & mobile responsive)
+     • Dropdown menu for Services
+     • Mobile hamburger menu with proper animations
+     • Scroll progress bar
+     ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AB LedgerWorks — Your Extended Global Team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════
+       DESIGN TOKENS — derived from the AB LedgerWorks logo
+       Navy:  #1B2C5E  (the deep "A" letterform blue)
+       Gold:  #C9A84C  (the warm "B" letterform gold)
+       Silver:#8C9BB5  (the wordmark grey)
+       White, Off-white, Light greys for backgrounds
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* Core palette */
+      --navy:         #1B2C5E;
+      --navy-deep:    #111E42;
+      --navy-mid:     #213570;
+      --navy-light:   #2B4494;
+      --gold:         #C9A84C;
+      --gold-light:   #DFC070;
+      --gold-dark:    #A8882E;
+      --gold-glow:    rgba(201,168,76,0.15);
+      --gold-glow-md: rgba(201,168,76,0.25);
+      --silver:       #8C9BB5;
+      --silver-light: #B8C4D8;
+
+      /* Neutrals */
+      --white:        #FFFFFF;
+      --off-white:    #F7F8FC;
+      --grey-50:      #F4F6FA;
+      --grey-100:     #EDF0F7;
+      --grey-200:     #D8DDEC;
+      --grey-300:     #B8C2D8;
+      --grey-400:     #8C9BB5;
+      --grey-600:     #4A5578;
+      --grey-800:     #2A3355;
+
+      /* Typography */
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      /* Shadows */
+      --shadow-sm:    0 1px 4px rgba(27,44,94,0.08);
+      --shadow-md:    0 4px 20px rgba(27,44,94,0.14);
+      --shadow-lg:    0 12px 40px rgba(27,44,94,0.20);
+      --shadow-gold:  0 8px 30px rgba(201,168,76,0.30);
+      --shadow-card:  0 2px 12px rgba(27,44,94,0.10);
+
+      /* Shape */
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── UTILITY ─── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 8px; font-family: var(--font-body);
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all 0.25s ease; border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+      color: var(--navy-deep); box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      transform: translateY(-2px); box-shadow: var(--shadow-gold);
+    }
+
+    /* ─── SCROLL PROGRESS ─── */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+      z-index: 200; width: 0%; transition: width 0.1s;
+    }
+
+    /* ═══════════════════════════════════════════════
+       NAVBAR — UNIFIED HEADER
+    ═══════════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      background: var(--white);
+      box-shadow: 0 1px 16px rgba(27,44,94,0.08);
+      border-bottom: 1px solid var(--grey-100);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      padding: 12px 0;
+      box-shadow: 0 2px 24px rgba(27,44,94,0.12);
+      border-bottom: 1px solid var(--grey-200);
+    }
+
+    nav .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ─── LOGO ─── */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      flex-shrink: 0;
+      order: 1;
+    }
+
+    .nav-logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0px;
+    }
+
+    .nav-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .nav-logo-name span {
+      color: var(--gold);
+    }
+
+    .nav-logo-tagline {
+      font-size: 0.55rem;
+      color: var(--grey-400);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    /* ─── NAVIGATION LINKS ─── */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      list-style: none;
+      flex: 1;
+      justify-content: center;
+      order: 2;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-item > a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--grey-600);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+
+    .nav-item > a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+
+    .nav-item > a:hover {
+      color: var(--navy);
+    }
+
+    .nav-item > a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-item > a.active {
+      color: var(--gold-dark);
+    }
+
+    .nav-item > a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* ─── DROPDOWN TOGGLE ─── */
+    .dropdown-toggle {
+      position: relative;
+      padding-right: 14px;
+    }
+
+    .dropdown-toggle::before {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--grey-600);
+      transition: transform 0.3s ease, border-top-color 0.2s ease;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .nav-item:hover > a.dropdown-toggle::before {
+      transform: translateY(-50%) rotate(180deg);
+      border-top-color: var(--gold);
+      opacity: 1;
+    }
+
+    /* Ensure dropdown-toggle doesn't have the underline bar */
+    .nav-item > a.dropdown-toggle::after {
+      display: none;
+    }
+
+    /* ─── DROPDOWN MENU ─── */
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: -12px;
+      min-width: 280px;
+      background: var(--white);
+      border: 1px solid var(--grey-100);
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgba(27,44,94,0.15);
+      margin-top: 8px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all 0.3s ease;
+      padding: 8px 0;
+      z-index: 101;
+    }
+
+    .nav-item:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 11px 18px;
+      color: var(--grey-600);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      border-left: 2px solid transparent;
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--grey-50);
+      color: var(--navy);
+      border-left-color: var(--gold);
+      padding-left: 20px;
+    }
+
+    .dropdown-menu .dropdown-title {
+      padding: 12px 18px 8px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--grey-100);
+    }
+
+    /* ─── CTA BUTTON ─── */
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      order: 3;
+    }
+
+    /* ─── HAMBURGER MENU (Mobile) ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+      order: 3;
+      margin-left: auto;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--navy);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ─── MOBILE MENU ─── */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 62px;
+      left: 0;
+      right: 0;
+      background: var(--navy-deep);
+      flex-direction: column;
+      gap: 0;
+      z-index: 99;
+      max-height: calc(100vh - 62px);
+      overflow-y: auto;
+      padding: 20px 0;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    .mobile-menu > a,
+    .mobile-menu .mobile-dropdown-toggle {
+      padding: 14px 24px;
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(201,168,76,0.1) !important;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: none;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .mobile-menu > a:hover,
+    .mobile-menu .mobile-dropdown-toggle:hover {
+      background: rgba(201,168,76,0.1);
+      color: var(--white);
+    }
+
+    .mobile-dropdown-menu {
+      display: none;
+      flex-direction: column;
+      background: rgba(0,0,0,0.2);
+    }
+
+    .mobile-dropdown-menu.active {
+      display: flex;
+    }
+
+    .mobile-dropdown-menu a {
+      padding: 11px 40px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      border-bottom: 1px solid rgba(201,168,76,0.05);
+    }
+
+    .mobile-dropdown-menu a:hover {
+      background: rgba(201,168,76,0.15);
+      color: var(--gold-light);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav .container {
+        gap: 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 10px 0;
+      }
+
+      .nav-logo-img {
+        height: 36px;
+      }
+
+      nav .container {
+        padding: 0 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ SCROLL PROGRESS BAR ═══════════════ -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <!-- Logo + Company Name -->
+    <a href="index.html" class="nav-logo">
+      <img src="34b12b28-566f-4513-b6c0-0e532e18e78f.jpg" alt="AB LedgerWorks" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">AB <span>LedgerWorks</span></div>
+        <div class="nav-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="index.html">Home</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="about.html">About Us</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="services.html" class="dropdown-toggle">Services</a>
+        <div class="dropdown-menu">
+          <div class="dropdown-title">Core Services</div>
+          <a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a>
+          <a href="services.html#svc-reporting">Financial Reporting & Compliance</a>
+          <a href="services.html#svc-cfo">Virtual CFO Services</a>
+          <a href="services.html#svc-advisory">Advisory Services</a>
+          <a href="services.html#svc-payroll">Payroll Services</a>
+          <a href="services.html#svc-analytics">Data & Business Analytics</a>
+          <a href="services.html#svc-adhoc">Adhoc Projects & Custom Engagements</a>
+        </div>
+      </li>
+
+      <li class="nav-item">
+        <a href="pricing.html">Pricing</a>
+      </li>
+
+      <li class="nav-item">
+        <a href="contact.html">Contact Us</a>
+      </li>
+    </ul>
+
+    <!-- CTA Button -->
+    <div class="nav-cta">
+      <a href="#cta" class="btn btn-primary" style="padding:10px 22px;font-size:0.82rem;">Schedule a Meeting</a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="about.html" onclick="toggleMenu()">About Us</a>
+  
+  <button class="mobile-dropdown-toggle" onclick="toggleServicesDropdown(event)">
+    Services
+    <span class="mobile-arrow" style="display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--gold);transition:transform 0.3s ease;"></span>
+  </button>
+  <div class="mobile-dropdown-menu" id="servicesDropdown">
+    <a href="services.html#svc-bookkeeping" onclick="toggleMenu()">Bookkeeping & Accounting</a>
+    <a href="services.html#svc-reporting" onclick="toggleMenu()">Financial Reporting & Compliance</a>
+    <a href="services.html#svc-cfo" onclick="toggleMenu()">Virtual CFO Services</a>
+    <a href="services.html#svc-advisory" onclick="toggleMenu()">Advisory Services</a>
+    <a href="services.html#svc-payroll" onclick="toggleMenu()">Payroll Services</a>
+    <a href="services.html#svc-analytics" onclick="toggleMenu()">Data & Business Analytics</a>
+    <a href="services.html#svc-adhoc" onclick="toggleMenu()">Adhoc Projects & Custom Engagements</a>
+  </div>
+
+  <a href="pricing.html" onclick="toggleMenu()">Pricing</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact Us</a>
+  <a href="#cta" onclick="toggleMenu()" style="background: rgba(201,168,76,0.2); color: var(--gold-light);">Schedule a Meeting →</a>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+     HEADER JAVASCRIPT — Copy this script to every page
+═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ -->
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = pct + '%';
+  });
+
+  // Mobile Menu Toggle
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+  }
+
+  // Services Dropdown Toggle (Mobile)
+  function toggleServicesDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('servicesDropdown');
+    dropdown.classList.toggle('active');
+    // Rotate the arrow icon
+    const btn = event.currentTarget;
+    const arrow = btn.querySelector('.mobile-arrow');
+    if (arrow) arrow.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(event) {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+    
+    if (!navbar.contains(event.target) && !mobileMenu.contains(event.target) && mobileMenu.classList.contains('active')) {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+
+</body>
+</html>

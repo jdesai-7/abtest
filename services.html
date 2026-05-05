@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — AB LedgerWorks | Offshore Finance & Accounting Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    /* Core palette — matches homepage */
+    --navy:         #1B2C5E;
+    --navy-deep:    #111E42;
+    --navy-mid:     #213570;
+    --navy-light:   #2B4494;
+    --gold:         #C9A84C;
+    --gold-light:   #DFC070;
+    --gold-dark:    #A8882E;
+    --gold-glow:    rgba(201,168,76,0.15);
+    --gold-glow-md: rgba(201,168,76,0.25);
+    --silver:       #8C9BB5;
+    --silver-light: #B8C4D8;
+
+    /* Neutrals */
+    --white:        #FFFFFF;
+    --off-white:    #F7F8FC;
+    --grey-50:      #F4F6FA;
+    --grey-100:     #EDF0F7;
+    --grey-200:     #D8DDEC;
+    --grey-300:     #B8C2D8;
+    --grey-400:     #8C9BB5;
+    --grey-600:     #4A5578;
+    --grey-800:     #2A3355;
+
+    /* Typography */
+    --font-display: 'Inter', system-ui, sans-serif;
+    --font-body:    'DM Sans', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-sm:    0 1px 4px rgba(27,44,94,0.08);
+    --shadow-md:    0 4px 20px rgba(27,44,94,0.14);
+    --shadow-lg:    0 12px 40px rgba(27,44,94,0.20);
+    --shadow-gold:  0 8px 30px rgba(201,168,76,0.30);
+    --shadow-card:  0 2px 12px rgba(27,44,94,0.10);
+
+    /* Shape */
+    --radius:       12px;
+    --radius-lg:    20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    color: var(--navy);
+    background: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  .section    { padding: 100px 0; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-label::before { content:''; display:block; width:28px; height:2px; background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -0.03em;
+    color: var(--navy); line-height: 1.15; margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--grey-600); line-height: 1.75; max-width: 560px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 8px; font-family: var(--font-body);
+    font-size: .9rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: all .25s ease; border: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy-deep); box-shadow: 0 4px 16px rgba(201,168,76,0.4);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+    transform: translateY(-2px); box-shadow: var(--shadow-gold);
+  }
+  .btn-outline {
+    background: transparent; color: var(--navy);
+    border: 1.5px solid var(--grey-200);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-dark); background: var(--gold-glow); }
+  .btn-outline-white {
+    background: transparent; color: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+  .btn-outline-white:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .btn-ghost-white {
+    background: transparent; color: rgba(255,255,255,0.85);
+    border: 1.5px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost-white:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .btn-white { background: var(--white); color: var(--navy-deep); font-weight: 700; }
+  .btn-white:hover { background: var(--grey-50); transform: translateY(-2px); }
+  .btn-sm { padding: 10px 20px; font-size: .82rem; }
+
+  /* ── ANIMATIONS ── */
+  .fade-in        { opacity:0; transform:translateY(24px);  transition:opacity .65s ease,transform .65s ease; }
+  .fade-in-left   { opacity:0; transform:translateX(-30px); transition:opacity .65s ease,transform .65s ease; }
+  .fade-in-right  { opacity:0; transform:translateX(30px);  transition:opacity .65s ease,transform .65s ease; }
+  .fade-in.visible,.fade-in-left.visible,.fade-in-right.visible { opacity:1; transform:none; }
+  .delay-1 { transition-delay:.1s; } .delay-2 { transition-delay:.2s; }
+  .delay-3 { transition-delay:.3s; } .delay-4 { transition-delay:.4s; }
+  .delay-5 { transition-delay:.5s; } .delay-6 { transition-delay:.6s; }
+
+  /* ── SCROLL PROGRESS ── */
+  .scroll-progress {
+    position:fixed; top:0; left:0; height:3px;
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-light));
+    z-index:200; width:0%; transition:width .1s;
+  }
+
+  /* ═══════════════════════════════════════════════
+     NAVBAR — UNIFIED HEADER (from header-component)
+  ═══════════════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100; padding: 18px 0;
+    background: var(--white);
+    box-shadow: 0 1px 16px rgba(27,44,94,0.08);
+    border-bottom: 1px solid var(--grey-100);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    padding: 12px 0;
+    box-shadow: 0 2px 24px rgba(27,44,94,0.12);
+    border-bottom: 1px solid var(--grey-200);
+  }
+  nav .container {
+    max-width: 1160px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  }
+
+  /* Logo */
+  .nav-logo { display:flex; align-items:center; gap:14px; text-decoration:none; flex-shrink:0; order:1; }
+  .nav-logo-img { height:48px; width:auto; object-fit:contain; }
+  .nav-logo-text { display:flex; flex-direction:column; gap:0px; }
+  .nav-logo-name { font-family:var(--font-display); font-size:1.15rem; font-weight:700; color:var(--navy); letter-spacing:0.01em; line-height:1.2; }
+  .nav-logo-name span { color:var(--gold); }
+  .nav-logo-tagline { font-size:0.55rem; color:var(--grey-400); letter-spacing:0.12em; text-transform:uppercase; font-weight:600; line-height:1; }
+
+  /* Nav links */
+  .nav-links { display:flex; align-items:center; gap:34px; list-style:none; flex:1; justify-content:center; order:2; }
+  .nav-item { position:relative; }
+  .nav-item > a { display:flex; align-items:center; gap:6px; color:var(--grey-600); text-decoration:none; font-size:0.875rem; font-weight:500; transition:color 0.2s ease; position:relative; }
+  .nav-item > a::after { content:''; position:absolute; bottom:-4px; left:0; right:0; height:1.5px; background:var(--gold); transform:scaleX(0); transition:transform 0.25s ease; }
+  .nav-item > a:hover { color:var(--navy); }
+  .nav-item > a:hover::after { transform:scaleX(1); }
+  .nav-item > a.active { color:var(--gold-dark); }
+  .nav-item > a.active::after { transform:scaleX(1); }
+
+  /* Dropdown toggle */
+  .dropdown-toggle { position:relative; padding-right:14px; }
+  .dropdown-toggle::before { content:''; position:absolute; right:0; top:50%; transform:translateY(-50%); width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:5px solid var(--grey-600); transition:transform 0.3s ease, border-top-color 0.2s ease; pointer-events:none; opacity:0.8; }
+  .nav-item:hover > a.dropdown-toggle::before { transform:translateY(-50%) rotate(180deg); border-top-color:var(--gold); opacity:1; }
+  .nav-item > a.dropdown-toggle::after { display:none; }
+
+  /* Dropdown menu */
+  .dropdown-menu {
+    position:absolute; top:100%; left:-12px; min-width:280px;
+    background:var(--white); border:1px solid var(--grey-100); border-radius:var(--radius);
+    box-shadow:var(--shadow-lg); padding:8px; opacity:0; visibility:hidden;
+    transform:translateY(8px); transition:all 0.25s ease; z-index:200;
+  }
+  .nav-item:hover .dropdown-menu { opacity:1; visibility:visible; transform:translateY(4px); }
+  .dropdown-menu .dropdown-title { font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey-400); padding:8px 12px 6px; }
+  .dropdown-menu a { display:block; padding:10px 12px; font-size:0.84rem; font-weight:500; color:var(--grey-600); text-decoration:none; border-radius:8px; transition:all 0.2s; }
+  .dropdown-menu a:hover { background:var(--gold-glow); color:var(--navy); }
+
+  /* CTA + Hamburger */
+  .nav-cta { display:flex; align-items:center; gap:12px; order:3; }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; background:none; border:none; order:3; margin-left:auto; }
+  .hamburger span { display:block; width:22px; height:2px; background:var(--navy); border-radius:2px; transition:all 0.3s ease; }
+  .hamburger.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .hamburger.active span:nth-child(2) { opacity:0; transform:scaleX(0); }
+  .hamburger.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display:none; position:fixed; top:62px; left:0; right:0;
+    background:var(--navy-deep); flex-direction:column; gap:0; z-index:99;
+    max-height:calc(100vh - 62px); overflow-y:auto; padding:20px 0;
+  }
+  .mobile-menu.active { display:flex; }
+  .mobile-menu > a, .mobile-menu .mobile-dropdown-toggle {
+    padding:14px 24px; color:rgba(255,255,255,0.8); text-decoration:none;
+    font-size:0.9rem; font-weight:500; border-bottom:1px solid rgba(201,168,76,0.1) !important;
+    transition:all 0.2s ease; display:flex; align-items:center; justify-content:space-between;
+    background:none; border:none; cursor:pointer; width:100%;
+  }
+  .mobile-menu > a:hover, .mobile-menu .mobile-dropdown-toggle:hover { background:rgba(201,168,76,0.1); color:var(--white); }
+  .mobile-dropdown-menu { display:none; flex-direction:column; background:rgba(0,0,0,0.2); }
+  .mobile-dropdown-menu.active { display:flex; }
+  .mobile-dropdown-menu a { padding:11px 40px; color:rgba(255,255,255,0.7); text-decoration:none; font-size:0.85rem; border-bottom:1px solid rgba(201,168,76,0.05); }
+  .mobile-dropdown-menu a:hover { background:rgba(201,168,76,0.15); color:var(--gold-light); }
+
+  @media (max-width: 900px) {
+    nav .container { gap:20px; }
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .nav-cta { display:none; }
+  }
+  @media (max-width: 768px) {
+    nav { padding:10px 0; }
+    .nav-logo-img { height:36px; }
+    nav .container { padding:0 16px; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 80vh; background: var(--navy-deep);
+    display: flex; align-items: center; position: relative; overflow: hidden;
+    padding: 140px 0 100px;
+  }
+  .hero-bg { position: absolute; inset: 0; overflow: hidden; }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 50%, black 20%, transparent 100%);
+  }
+  /* Decorative arcs mirroring homepage */
+  .hero-arc {
+    position: absolute; right: 4%; top: 8%;
+    width: 520px; height: 520px;
+    border: 1.5px solid rgba(201,168,76,0.08); border-radius: 50%;
+    animation: arcSpin 40s linear infinite;
+  }
+  .hero-arc-2 {
+    position: absolute; right: 10%; top: 15%;
+    width: 380px; height: 380px;
+    border: 1px solid rgba(201,168,76,0.05); border-radius: 50%;
+    animation: arcSpin 55s linear infinite reverse;
+  }
+  @keyframes arcSpin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); }
+  .hero-orb-1 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(201,168,76,0.10) 0%, transparent 70%); top: -80px; right: 3%; animation: orbFloat 8s ease-in-out infinite; }
+  .hero-orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(27,44,94,0.7) 0%, transparent 70%); bottom: -60px; left: -60px; animation: orbFloat 10s ease-in-out infinite reverse; }
+  @keyframes orbFloat { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-28px) scale(1.04)} }
+
+  /* 2-column layout */
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 64px; align-items: center;
+  }
+  .hero-left {}
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.30);
+    color: var(--gold-light); padding: 7px 16px; border-radius: 100px;
+    font-size: .75rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; margin-bottom: 28px;
+  }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .hero-headline {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.8rem, 4.5vw, 4rem);
+    color: var(--white); line-height: 1.05; margin-bottom: 20px; letter-spacing: -0.04em;
+  }
+  .hero-headline em { color: var(--gold-light); font-style: italic; }
+  .hero-sub {
+    font-size: 1rem; color: rgba(255,255,255,.62);
+    line-height: 1.8; margin-bottom: 36px; font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+  .hero-stats {
+    display: flex; gap: 28px; padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.07); flex-wrap: wrap;
+  }
+  .hero-stat-val {
+    font-family: var(--font-display); font-size: 1.7rem; font-weight: 800;
+    color: var(--white); line-height: 1; margin-bottom: 3px; letter-spacing: -0.03em;
+  }
+  .hero-stat-val span { color: var(--gold-light); }
+  .hero-stat-lbl { font-size: .72rem; color: rgba(255,255,255,.42); font-weight: 500; letter-spacing: .04em; }
+
+  .hero-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .hero-breadcrumb a { color: rgba(255,255,255,.38); font-size: .78rem; text-decoration: none; transition: color .2s; }
+  .hero-breadcrumb a:hover { color: var(--gold-light); }
+  .hero-breadcrumb span { color: rgba(255,255,255,.2); font-size: .78rem; }
+  .hero-breadcrumb .current { color: rgba(255,255,255,.65); font-size: .78rem; }
+
+  /* Right column — services list */
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .hero-services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  
+  .hero-service-item {
+    display: grid;
+    grid-template-columns: 60px 1fr 20px;
+    gap: 20px;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    text-decoration: none;
+    transition: all .3s ease;
+    cursor: pointer;
+  }
+  
+  .hero-service-item:first-child {
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  
+  .hero-service-item:hover {
+    background: rgba(201,168,76,0.08);
+    padding-left: 28px;
+  }
+  
+  .hero-service-num {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gold-light);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  
+  .hero-service-name {
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.4;
+  }
+  
+  .hero-service-arrow {
+    color: rgba(255,255,255,.2);
+    font-size: 1rem;
+    transition: color .3s, transform .3s;
+  }
+  
+  .hero-service-item:hover .hero-service-arrow {
+    color: var(--gold-light);
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-service-item { padding: 14px 20px; }
+  }
+  @media (max-width: 580px) {
+    .hero-service-item { grid-template-columns: 50px 1fr 16px; gap: 16px; padding: 12px 16px; }
+    .hero-service-num { font-size: 1.2rem; }
+    .hero-service-name { font-size: .85rem; }
+  }
+
+  /* ── SERVICE SECTIONS ── */
+  .service-section {
+    padding: 56px 0;
+    position: relative;
+    border-bottom: 1px solid var(--grey-100);
+  }
+  .service-section:nth-child(even) { background: var(--grey-50); }
+  .service-section:nth-child(odd)  { background: var(--white); }
+
+  .service-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+    min-height: 100%;
+  }
+  
+  .service-layout .service-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .service-layout.reverse { direction: rtl; }
+  .service-layout.reverse > * { direction: ltr; }
+
+  .service-text .service-number {
+    font-family: var(--font-display); font-size: 4rem; font-style: normal;
+    font-weight: 800; color: var(--gold-glow-md); line-height: 1; margin-bottom: 12px;
+    display: block; letter-spacing: -0.04em;
+  }
+  .service-text .section-label { margin-top: 0; }
+  .service-text h2 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.8rem,3vw,2.4rem); color:var(--navy); line-height:1.15; letter-spacing:-0.03em; margin-bottom:16px; }
+  .service-text .desc { font-size:.95rem; color:var(--grey-600); line-height:1.8; margin-bottom:28px; }
+
+  .service-bullets { list-style:none; margin-bottom:28px; display:flex; flex-direction:column; gap:11px; }
+  .service-bullets li {
+    display:flex; align-items:flex-start; gap:12px;
+    font-size:.875rem; color:var(--grey-600); line-height:1.6;
+  }
+  .bullet-check {
+    width:20px; height:20px; min-width:20px; border-radius:50%;
+    background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.06));
+    border:1px solid rgba(201,168,76,0.35);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold-dark); font-size:.6rem; font-weight:700; margin-top:2px;
+  }
+
+  .use-cases { margin-bottom:32px; }
+  .use-cases-title { font-size:.72rem; font-weight:700; color:var(--grey-400); text-transform:uppercase; letter-spacing:.1em; margin-bottom:10px; }
+  .use-cases-grid { display:flex; flex-wrap:wrap; gap:8px; }
+  .use-case-tag {
+    background:var(--grey-50); border:1px solid var(--grey-200);
+    padding:5px 14px; border-radius:100px;
+    font-size:.73rem; font-weight:600; color:var(--grey-600);
+    transition:all .2s; cursor:default;
+  }
+  .use-case-tag:hover { background:var(--gold-glow); border-color:rgba(201,168,76,.4); color:var(--gold-dark); }
+
+  /* ── SERVICE VISUAL PANELS ── */
+  .service-visual { display:flex; align-items:center; justify-content:center; }
+
+  .visual-panel {
+    width: 100%; max-width: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden; position: relative;
+    box-shadow: var(--shadow-lg);
+    margin: 0 auto;
+  }
+
+  /* Bookkeeping visual */
+  .visual-bookkeeping {
+    background: linear-gradient(135deg, #0B1F3A 0%, #1A3560 100%);
+    padding: 32px;
+  }
+  .ledger-row {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 0; border-bottom:1px solid rgba(255,255,255,.07);
+    font-size:.8rem;
+  }
+  .ledger-row:last-child { border-bottom:none; }
+  .ledger-date { color:rgba(255,255,255,.4); font-size:.72rem; }
+  .ledger-desc { color:rgba(255,255,255,.75); flex:1; padding:0 16px; }
+  .ledger-amount { font-weight:700; font-size:.85rem; }
+  .amount-cr { color:var(--gold-light); }
+  .amount-dr { color:#F87171; }
+  .ledger-header { display:flex; justify-content:space-between; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.15); }
+  .ledger-header-item { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,.4); }
+  .ledger-total { display:flex; justify-content:space-between; margin-top:20px; padding-top:16px; border-top:2px solid rgba(201,168,76,.5); }
+  .ledger-total-label { color:rgba(255,255,255,.6); font-size:.8rem; font-weight:600; }
+  .ledger-total-value { color:var(--gold-light); font-family:var(--font-display); font-size:1.3rem; }
+
+  /* Reporting visual */
+  .visual-reporting {
+    background: linear-gradient(135deg, #0F2D52 0%, #0B1F3A 100%);
+    padding: 32px;
+  }
+  .report-tabs { display:flex; gap:4px; margin-bottom:24px; }
+  .report-tab { padding:6px 14px; border-radius:6px; font-size:.72rem; font-weight:600; cursor:default; }
+  .report-tab.active { background:var(--gold); color:var(--navy-deep); }
+  .report-tab.inactive { color:rgba(255,255,255,.4); }
+  .report-kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .report-kpi { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:14px; }
+  .report-kpi-label { font-size:.68rem; color:rgba(255,255,255,.45); text-transform:uppercase; letter-spacing:.06em; margin-bottom:6px; }
+  .report-kpi-val { font-family:var(--font-display); font-size:1.3rem; color:var(--white); line-height:1; }
+  .report-kpi-change { font-size:.7rem; margin-top:4px; font-weight:600; }
+  .up { color:#4ADE80; } .down { color:#F87171; }
+  .report-bar-area { margin-top:4px; }
+  .report-bar-label { display:flex; justify-content:space-between; font-size:.7rem; color:rgba(255,255,255,.4); margin-bottom:6px; }
+  .report-bar-track { height:6px; background:rgba(255,255,255,.08); border-radius:3px; overflow:hidden; }
+  .report-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--gold-dark),var(--gold-light)); }
+
+  /* CFO visual */
+  .visual-cfo {
+    background: linear-gradient(160deg, #071628 0%, #0B1F3A 60%, #112240 100%);
+    padding: 32px;
+  }
+  .cfo-header { display:flex; align-items:center; gap:12px; margin-bottom:24px; }
+  .cfo-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--gold-dark),var(--gold-light)); display:flex; align-items:center; justify-content:center; font-size:.9rem; }
+  .cfo-title { color:var(--white); font-size:.85rem; font-weight:600; }
+  .cfo-sub { color:rgba(255,255,255,.45); font-size:.72rem; }
+  .cfo-metric-row { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:20px; }
+  .cfo-metric { text-align:center; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:14px 8px; }
+  .cfo-metric-val { font-family:var(--font-display); color:var(--white); font-size:1.1rem; line-height:1; }
+  .cfo-metric-lbl { color:rgba(255,255,255,.4); font-size:.65rem; text-transform:uppercase; letter-spacing:.05em; margin-top:5px; }
+  .cfo-forecast { background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.25); border-radius:10px; padding:16px; }
+  .cfo-forecast-title { color:var(--gold-light); font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:10px; }
+  .cfo-forecast-bars { display:flex; align-items:flex-end; gap:6px; height:60px; }
+  .cfo-f-bar { flex:1; border-radius:4px 4px 0 0; }
+  .cfo-f-bar.actual { background:linear-gradient(to top,var(--gold-dark),rgba(201,168,76,.4)); }
+  .cfo-f-bar.projected { background:rgba(255,255,255,.1); border:1px dashed rgba(255,255,255,.2); }
+
+  /* Advisory visual */
+  .visual-advisory {
+    background: linear-gradient(135deg, #0B1F3A 0%, #0F2A45 100%);
+    padding: 32px;
+  }
+  .advisory-node-wrap { position:relative; height:220px; }
+  .advisory-center {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:70px; height:70px; border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-dark),var(--gold-light));
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem; box-shadow:0 0 30px rgba(201,168,76,.4);
+    z-index:2;
+  }
+  .advisory-node {
+    position:absolute; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    border-radius:10px; padding:8px 12px; font-size:.7rem; font-weight:600; color:rgba(255,255,255,.75);
+    white-space:nowrap;
+    animation:nodeFloat 4s ease-in-out infinite;
+  }
+  .advisory-node:nth-child(2) { top:5%; left:5%; animation-delay:0s; }
+  .advisory-node:nth-child(3) { top:5%; right:5%; animation-delay:.8s; }
+  .advisory-node:nth-child(4) { bottom:10%; left:0%; animation-delay:1.6s; }
+  .advisory-node:nth-child(5) { bottom:10%; right:0%; animation-delay:2.4s; }
+  @keyframes nodeFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+  .advisory-connector { position:absolute; top:50%; left:50%; transform-origin:0 0; height:1px; background:linear-gradient(90deg,rgba(201,168,76,.5),transparent); z-index:1; }
+
+  /* Payroll visual */
+  .visual-payroll {
+    background: linear-gradient(135deg, #071826 0%, #0B1F3A 100%);
+    padding: 32px;
+  }
+  .payroll-header-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .payroll-title { color:var(--white); font-weight:600; font-size:.85rem; }
+  .payroll-badge { background:rgba(201,168,76,.15); color:var(--gold-light); font-size:.68rem; font-weight:700; padding:4px 10px; border-radius:100px; }
+  .payroll-employee { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid rgba(255,255,255,.06); }
+  .payroll-employee:last-child { border-bottom:none; }
+  .payroll-avatar { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:var(--white); flex-shrink:0; }
+  .payroll-emp-name { color:rgba(255,255,255,.8); font-size:.8rem; font-weight:600; margin-bottom:2px; }
+  .payroll-emp-role { color:rgba(255,255,255,.4); font-size:.68rem; }
+  .payroll-emp-amt { margin-left:auto; text-align:right; }
+  .payroll-emp-gross { color:var(--white); font-size:.82rem; font-weight:700; }
+  .payroll-emp-net { color:var(--gold-light); font-size:.7rem; margin-top:2px; }
+  .payroll-summary { margin-top:20px; background:rgba(201,168,76,.08); border:1px solid rgba(201,168,76,.25); border-radius:10px; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; }
+  .payroll-sum-label { color:rgba(255,255,255,.6); font-size:.78rem; }
+  .payroll-sum-val { font-family:var(--font-display); color:var(--gold-light); font-size:1.4rem; }
+
+  /* Analytics visual */
+  .visual-analytics {
+    background: linear-gradient(160deg, #071628 0%, #0B1F3A 100%);
+    padding: 32px;
+  }
+  .analytics-top { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+  .analytics-kpi { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:10px; padding:14px; }
+  .analytics-kpi-val { font-family:var(--font-display); font-size:1.4rem; color:var(--white); line-height:1; margin-bottom:4px; }
+  .analytics-kpi-lbl { font-size:.68rem; color:rgba(255,255,255,.4); text-transform:uppercase; letter-spacing:.06em; }
+  .analytics-kpi-spark { display:flex; align-items:flex-end; gap:2px; height:20px; margin-top:8px; }
+  .spark-bar { flex:1; background:rgba(201,168,76,.4); border-radius:2px; transition:height .3s; }
+  .analytics-chart { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:16px; }
+  .analytics-chart-title { color:rgba(255,255,255,.5); font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; margin-bottom:14px; }
+  .analytics-line-svg { width:100%; height:70px; }
+
+  /* Adhoc visual */
+  .visual-adhoc {
+    background: linear-gradient(135deg, #0B1F3A 0%, #112647 100%);
+    padding: 32px;
+  }
+  .adhoc-steps { display:flex; flex-direction:column; gap:0; }
+  .adhoc-step { display:flex; gap:16px; position:relative; }
+  .adhoc-step-line { display:flex; flex-direction:column; align-items:center; }
+  .adhoc-step-dot { width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg,var(--gold-dark),var(--gold-light)); display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:700; color:var(--navy-deep); flex-shrink:0; z-index:1; box-shadow:0 0 12px rgba(201,168,76,.4); }
+  .adhoc-step-connector { width:2px; flex:1; background:linear-gradient(to bottom,rgba(201,168,76,.4),rgba(201,168,76,.1)); min-height:24px; }
+  .adhoc-step:last-child .adhoc-step-connector { display:none; }
+  .adhoc-step-body { padding-bottom:24px; padding-top:4px; }
+  .adhoc-step-title { color:var(--white); font-weight:600; font-size:.85rem; margin-bottom:4px; }
+  .adhoc-step-desc { color:rgba(255,255,255,.5); font-size:.75rem; line-height:1.5; }
+
+  /* ── WHY CHOOSE ── */
+  #why-choose { background: var(--navy-deep); position:relative; overflow:hidden; }
+  .why-choose-bg {
+    position:absolute; inset:0;
+    background-image:linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size:60px 60px;
+  }
+  .why-choose-inner { position:relative; z-index:2; }
+  .why-choose-header { text-align:center; max-width:600px; margin:0 auto 64px; }
+  .why-choose-header .section-label { justify-content:center; color:var(--gold-light); }
+  .why-choose-header .section-label::before { background:var(--gold-light); }
+  .why-choose-header h2 { font-family:var(--font-display); font-weight:800; font-size:clamp(2rem,3.5vw,2.8rem); color:var(--white); line-height:1.1; letter-spacing:-0.03em; margin-bottom:16px; }
+  .why-choose-header p { color:rgba(255,255,255,.6); font-size:1rem; line-height:1.75; }
+  .why-choose-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .wc-card {
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08);
+    border-radius:var(--radius); padding:28px 24px;
+    transition:all .3s; position:relative; overflow:hidden;
+  }
+  .wc-card::after {
+    content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));
+    transform:scaleX(0); transform-origin:left; transition:transform .3s;
+  }
+  .wc-card:hover { border-color:rgba(201,168,76,.3); background:rgba(201,168,76,.06); transform:translateY(-3px); }
+  .wc-card:hover::after { transform:scaleX(1); }
+  .wc-icon { font-size:1.6rem; margin-bottom:16px; }
+  .wc-title { color:var(--white); font-weight:700; font-size:.95rem; margin-bottom:10px; }
+  .wc-desc { color:rgba(255,255,255,.5); font-size:.82rem; line-height:1.7; }
+  .wc-num { position:absolute; top:20px; right:20px; font-family:var(--font-display); font-size:2.5rem; color:rgba(255,255,255,.05); font-style:italic; line-height:1; }
+
+  /* ── FINAL CTA ── */
+  #final-cta { background:linear-gradient(135deg,var(--navy-deep) 0%,var(--navy-mid) 100%); position:relative; overflow:hidden; }
+  .final-cta-bg { position:absolute; inset:0; background-image:radial-gradient(rgba(201,168,76,.07) 1.5px,transparent 1.5px); background-size:30px 30px; }
+  .final-cta-inner { position:relative; z-index:2; text-align:center; max-width:640px; margin:0 auto; }
+  .final-cta-inner .section-label { justify-content:center; color:var(--gold-light); }
+  .final-cta-inner .section-label::before { background:var(--gold); }
+  .final-cta-inner h2 { font-family:var(--font-display); font-weight:800; font-size:clamp(2.2rem,4vw,3rem); color:var(--white); line-height:1.1; letter-spacing:-0.03em; margin-bottom:18px; }
+  .final-cta-inner p { color:rgba(255,255,255,.8); font-size:1rem; line-height:1.75; margin-bottom:36px; }
+  .final-cta-actions { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .final-cta-trust { margin-top:28px; display:flex; justify-content:center; align-items:center; gap:24px; flex-wrap:wrap; }
+  .final-cta-trust-item { display:flex; align-items:center; gap:7px; color:rgba(255,255,255,.7); font-size:.78rem; font-weight:500; }
+  .final-cta-trust-item::before { content:'✓'; width:18px; height:18px; background:rgba(201,168,76,.25); border:1px solid rgba(201,168,76,.4); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.6rem; font-weight:700; color:var(--gold-light); flex-shrink:0; }
+
+  /* ── FOOTER (from footer-component) ── */
+  footer { background:var(--navy-deep); padding:72px 0 32px; border-top:1px solid rgba(201,168,76,.12); }
+  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:56px; }
+  .footer-logo-text { display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+  .footer-logo-name { font-family:var(--font-display); font-size:1.25rem; font-weight:700; color:var(--white); letter-spacing:0.01em; line-height:1.2; }
+  .footer-logo-name span { color:var(--gold); }
+  .footer-logo-tagline { font-size:0.5rem; color:var(--grey-400); letter-spacing:0.12em; text-transform:uppercase; font-weight:600; line-height:1; }
+  .footer-brand-desc { color:rgba(255,255,255,.45); font-size:.84rem; line-height:1.75; max-width:280px; margin-bottom:28px; }
+  .footer-social { display:flex; gap:10px; }
+  .footer-social a { width:36px; height:36px; border-radius:8px; background:rgba(255,255,255,.05); border:1px solid rgba(201,168,76,.15); display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.5); text-decoration:none; font-size:.85rem; transition:all .25s; }
+  .footer-social a:hover { background:var(--gold); border-color:var(--gold); color:var(--navy-deep); }
+  .footer-col-title { color:var(--white); font-weight:700; font-size:.8rem; text-transform:uppercase; letter-spacing:.12em; margin-bottom:20px; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .footer-links a { color:rgba(255,255,255,.45); font-size:.84rem; text-decoration:none; transition:color .2s; }
+  .footer-links a:hover { color:var(--gold-light); }
+  .footer-contact-item { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .contact-icon { color:var(--gold); flex-shrink:0; font-size:1rem; width:1rem; display:flex; align-items:center; justify-content:center; }
+  .footer-contact-item span, .footer-contact-item a { color:rgba(255,255,255,.65); font-size:.84rem; line-height:1.5; text-decoration:none; transition:color .2s; }
+  .footer-contact-item a:hover { color:var(--gold-light); }
+  .footer-bottom { border-top:1px solid rgba(255,255,255,.07); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+  .footer-copy { color:rgba(255,255,255,.3); font-size:.78rem; }
+  .footer-credit { color:rgba(255,255,255,.3); font-size:.78rem; }
+  .footer-credit a { color:rgba(255,255,255,.3); text-decoration:none; transition:color .2s; }
+  .footer-credit a:hover { color:var(--gold-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .why-choose-grid { grid-template-columns:repeat(2,1fr); }
+    .footer-top { grid-template-columns:1fr 1fr; gap:36px; }
+  }
+  @media (max-width: 768px) {
+    .section { padding:72px 0; }
+    .service-layout, .service-layout.reverse { grid-template-columns:1fr; gap:44px; direction:ltr; }
+    .service-section { padding:48px 0; }
+    .visual-panel { max-width:100%; }
+    .why-choose-grid { grid-template-columns:1fr; }
+    .footer-top { grid-template-columns:1fr; gap:32px; }
+    .footer-bottom { flex-direction:column; align-items:flex-start; }
+    .nav-links, .nav-cta { display:none; }
+    .hamburger { display:flex; }
+    .report-kpi-grid { grid-template-columns:1fr 1fr; }
+    .cfo-metric-row { grid-template-columns:1fr 1fr 1fr; }
+    .analytics-top { grid-template-columns:1fr 1fr; }
+    .final-cta-actions { flex-direction:column; align-items:center; }
+  }
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns:1fr; gap:48px; }
+    .hero-right { display:none; }
+  }
+  @media (max-width: 480px) {
+    .hero-headline { font-size:2.4rem; }
+    .hero-actions { flex-direction:column; }
+    .quick-nav-item { padding:16px 14px; font-size:.73rem; gap:5px; }
+    .hero-stats { gap:20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <!-- Logo + Company Name -->
+    <a href="index.html" class="nav-logo">
+      <img src="34b12b28-566f-4513-b6c0-0e532e18e78f.jpg" alt="AB LedgerWorks" class="nav-logo-img">
+      <div class="nav-logo-text">
+        <div class="nav-logo-name">AB <span>LedgerWorks</span></div>
+        <div class="nav-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a href="about.html">About Us</a>
+      </li>
+      <li class="nav-item">
+        <a href="services.html" class="dropdown-toggle active">Services</a>
+        <div class="dropdown-menu">
+          <div class="dropdown-title">Core Services</div>
+          <a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a>
+          <a href="services.html#svc-reporting">Financial Reporting & Compliance</a>
+          <a href="services.html#svc-cfo">Virtual CFO Services</a>
+          <a href="services.html#svc-advisory">Advisory Services</a>
+          <a href="services.html#svc-payroll">Payroll Services</a>
+          <a href="services.html#svc-analytics">Data & Business Analytics</a>
+          <a href="services.html#svc-adhoc">Adhoc Projects & Custom Engagements</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a href="pricing.html">Pricing</a>
+      </li>
+      <li class="nav-item">
+        <a href="contact.html">Contact Us</a>
+      </li>
+    </ul>
+
+    <!-- CTA Button -->
+    <div class="nav-cta">
+      <a href="#final-cta" class="btn btn-primary" style="padding:10px 22px;font-size:0.82rem;">Schedule a Meeting</a>
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="about.html" onclick="toggleMenu()">About Us</a>
+
+  <button class="mobile-dropdown-toggle" onclick="toggleServicesDropdown(event)">
+    Services
+    <span class="mobile-arrow" style="display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--gold);transition:transform 0.3s ease;"></span>
+  </button>
+  <div class="mobile-dropdown-menu" id="servicesDropdown">
+    <a href="services.html#svc-bookkeeping" onclick="toggleMenu()">Bookkeeping & Accounting</a>
+    <a href="services.html#svc-reporting" onclick="toggleMenu()">Financial Reporting & Compliance</a>
+    <a href="services.html#svc-cfo" onclick="toggleMenu()">Virtual CFO Services</a>
+    <a href="services.html#svc-advisory" onclick="toggleMenu()">Advisory Services</a>
+    <a href="services.html#svc-payroll" onclick="toggleMenu()">Payroll Services</a>
+    <a href="services.html#svc-analytics" onclick="toggleMenu()">Data & Business Analytics</a>
+    <a href="services.html#svc-adhoc" onclick="toggleMenu()">Adhoc Projects & Custom Engagements</a>
+  </div>
+
+  <a href="pricing.html" onclick="toggleMenu()">Pricing</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact Us</a>
+  <a href="#final-cta" onclick="toggleMenu()" style="background: rgba(201,168,76,0.2); color: var(--gold-light);">Schedule a Meeting →</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-arc"></div>
+    <div class="hero-arc-2"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+
+      <!-- LEFT — text content -->
+      <div class="hero-left fade-in">
+        <div class="hero-breadcrumb">
+          <a href="ab-ledgerworks-refactored.html">Home</a>
+          <span>›</span>
+          <span class="current">Services</span>
+        </div>
+        <div class="hero-badge"><div class="hero-badge-dot"></div>Comprehensive Finance Solutions</div>
+        <h1 class="hero-headline">Finance<br>Built for <em>Scale</em></h1>
+        <p class="hero-sub">From daily bookkeeping to boardroom-level CFO strategy — AB LedgerWorks delivers the full spectrum of finance and accounting, offshore-powered and always-on.</p>
+        <div class="hero-actions">
+          <a href="#final-cta" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Schedule a Meeting
+          </a>
+          <a href="#svc-bookkeeping" class="btn btn-outline-white">Explore Services ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val">50<span>+</span></div>
+            <div class="hero-stat-lbl">Businesses Served</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">7<span></span></div>
+            <div class="hero-stat-lbl">Core Service Areas</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">4.9<span>★</span></div>
+            <div class="hero-stat-lbl">Client Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — services list -->
+      <div class="hero-right">
+        <div class="hero-services-list">
+          <a href="#svc-bookkeeping" class="hero-service-item fade-in delay-1">
+            <div class="hero-service-num">01</div>
+            <div class="hero-service-name">Bookkeeping & Accounting</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+          <a href="#svc-reporting" class="hero-service-item fade-in delay-2">
+            <div class="hero-service-num">02</div>
+            <div class="hero-service-name">Financial Reporting & Compliance</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+          <a href="#svc-cfo" class="hero-service-item fade-in delay-3">
+            <div class="hero-service-num">03</div>
+            <div class="hero-service-name">Virtual CFO Services</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+          <a href="#svc-advisory" class="hero-service-item fade-in delay-4">
+            <div class="hero-service-num">04</div>
+            <div class="hero-service-name">Advisory Services</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+          <a href="#svc-payroll" class="hero-service-item fade-in delay-5">
+            <div class="hero-service-num">05</div>
+            <div class="hero-service-name">Payroll Services</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+          <a href="#svc-analytics" class="hero-service-item fade-in delay-6">
+            <div class="hero-service-num">06</div>
+            <div class="hero-service-name">Data & Business Analytics</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+          <a href="#svc-adhoc" class="hero-service-item fade-in delay-6">
+            <div class="hero-service-num">07</div>
+            <div class="hero-service-name">Adhoc Projects & Custom Engagements</div>
+            <div class="hero-service-arrow">→</div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ═══ SERVICE 1: BOOKKEEPING ═══ -->
+<section id="svc-bookkeeping" class="service-section">
+  <div class="container">
+    <div class="service-layout">
+      <div class="service-text fade-in-left">
+        <span class="service-number">01</span>
+        <h2>Bookkeeping &amp; Accounting</h2>
+        <p class="desc">The foundation of every healthy business is clean, accurate books. We manage your financial records with precision — ensuring you always have a clear, real-time picture of where your business stands.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>Daily transaction recording</strong> — Every debit, credit, and journal entry logged accurately and on time.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Accounts payable &amp; receivable</strong> — Vendor payments, client invoicing, and aging reports managed end-to-end.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Month-end &amp; year-end close</strong> — Timely close processes with detailed working papers ready for your accountant or auditor.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-right delay-2">
+        <div class="visual-panel visual-bookkeeping">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+            <div style="color:rgba(255,255,255,.9);font-weight:700;font-size:.88rem;">General Ledger</div>
+            <div style="background:rgba(201,168,76,.15);color:var(--gold-light);font-size:.65rem;font-weight:700;padding:4px 10px;border-radius:100px;">Oct 2025</div>
+          </div>
+          <div class="ledger-header">
+            <div class="ledger-header-item">Date</div>
+            <div class="ledger-header-item" style="flex:1;padding:0 16px;">Description</div>
+            <div class="ledger-header-item">Amount</div>
+          </div>
+          <div class="ledger-row"><div class="ledger-date">Oct 02</div><div class="ledger-desc">Client Invoice #1084</div><div class="ledger-amount amount-cr">+$8,500</div></div>
+          <div class="ledger-row"><div class="ledger-date">Oct 05</div><div class="ledger-desc">AWS Services — Oct</div><div class="ledger-amount amount-dr">−$1,240</div></div>
+          <div class="ledger-row"><div class="ledger-date">Oct 09</div><div class="ledger-desc">Client Invoice #1085</div><div class="ledger-amount amount-cr">+$12,000</div></div>
+          <div class="ledger-row"><div class="ledger-date">Oct 14</div><div class="ledger-desc">Office Lease — Q4</div><div class="ledger-amount amount-dr">−$3,600</div></div>
+          <div class="ledger-row"><div class="ledger-date">Oct 18</div><div class="ledger-desc">Vendor Payment — Design</div><div class="ledger-amount amount-dr">−$2,200</div></div>
+          <div class="ledger-total">
+            <div class="ledger-total-label">Net Balance (Month)</div>
+            <div class="ledger-total-value">+$13,460</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE 2: REPORTING ═══ -->
+<section id="svc-reporting" class="service-section">
+  <div class="container">
+    <div class="service-layout reverse">
+      <div class="service-text fade-in-right">
+        <span class="service-number">02</span>
+        <h2>Financial Reporting &amp; Compliance</h2>
+        <p class="desc">Decision-makers need accurate, timely financials — and regulators need compliant ones. We deliver both, keeping you audit-ready at all times.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>GAAP-compliant financial statements</strong> — P&amp;L, balance sheet, and cash flow statements prepared to standard.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Audit preparation &amp; support</strong> — Full working paper packs, reconciliations, and auditor liaison support.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Tax filing coordination</strong> — Support for CPA/tax advisors with organized, review-ready documentation.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-left delay-2">
+        <div class="visual-panel visual-reporting">
+          <div class="report-tabs">
+            <div class="report-tab active">P&amp;L</div>
+            <div class="report-tab inactive">Balance Sheet</div>
+            <div class="report-tab inactive">Cash Flow</div>
+          </div>
+          <div class="report-kpi-grid">
+            <div class="report-kpi">
+              <div class="report-kpi-label">Revenue</div>
+              <div class="report-kpi-val">$284K</div>
+              <div class="report-kpi-change up">▲ 22.4%</div>
+            </div>
+            <div class="report-kpi">
+              <div class="report-kpi-label">Gross Profit</div>
+              <div class="report-kpi-val">$186K</div>
+              <div class="report-kpi-change up">▲ 18.7%</div>
+            </div>
+            <div class="report-kpi">
+              <div class="report-kpi-label">EBITDA</div>
+              <div class="report-kpi-val">$94K</div>
+              <div class="report-kpi-change up">▲ 11.2%</div>
+            </div>
+            <div class="report-kpi">
+              <div class="report-kpi-label">Net Income</div>
+              <div class="report-kpi-val">$61K</div>
+              <div class="report-kpi-change down">▼ 3.1%</div>
+            </div>
+          </div>
+          <div class="report-bar-area">
+            <div class="report-bar-label"><span>Gross Margin</span><span>65.5%</span></div>
+            <div class="report-bar-track"><div class="report-bar-fill" style="width:65.5%"></div></div>
+          </div>
+          <div class="report-bar-area" style="margin-top:10px;">
+            <div class="report-bar-label"><span>Operating Margin</span><span>33.1%</span></div>
+            <div class="report-bar-track"><div class="report-bar-fill" style="width:33.1%;background:linear-gradient(90deg,#D4AF5A,rgba(212,175,90,.5))"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE 3: VIRTUAL CFO ═══ -->
+<section id="svc-cfo" class="service-section">
+  <div class="container">
+    <div class="service-layout">
+      <div class="service-text fade-in-left">
+        <span class="service-number">03</span>
+        <h2>Virtual CFO Services</h2>
+        <p class="desc">Not every business needs a full-time CFO on payroll — but every business needs CFO-level thinking. Executive-grade financial leadership at a fraction of the cost.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>Financial strategy &amp; planning</strong> — Long-range financial plans aligned with your business model and growth goals.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Cash flow management</strong> — 13-week cash flow models, runway analysis, and liquidity planning.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Fundraising support</strong> — Financial modeling, cap table management, and due diligence preparation.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-right delay-2">
+        <div class="visual-panel visual-cfo">
+          <div class="cfo-header">
+            <div class="cfo-avatar">👔</div>
+            <div>
+              <div class="cfo-title">Virtual CFO Dashboard</div>
+              <div class="cfo-sub">Updated in real-time · Oct 2025</div>
+            </div>
+          </div>
+          <div class="cfo-metric-row">
+            <div class="cfo-metric">
+              <div class="cfo-metric-val">$2.1M</div>
+              <div class="cfo-metric-lbl">ARR</div>
+            </div>
+            <div class="cfo-metric">
+              <div class="cfo-metric-val">14mo</div>
+              <div class="cfo-metric-lbl">Runway</div>
+            </div>
+            <div class="cfo-metric">
+              <div class="cfo-metric-val">82%</div>
+              <div class="cfo-metric-lbl">Gross Margin</div>
+            </div>
+          </div>
+          <div class="cfo-forecast">
+            <div class="cfo-forecast-title">📈 Revenue Forecast vs Actual (Q4)</div>
+            <div class="cfo-forecast-bars">
+              <div class="cfo-f-bar actual" style="height:55%"></div>
+              <div class="cfo-f-bar actual" style="height:68%"></div>
+              <div class="cfo-f-bar actual" style="height:72%"></div>
+              <div class="cfo-f-bar actual" style="height:80%"></div>
+              <div class="cfo-f-bar projected" style="height:88%"></div>
+              <div class="cfo-f-bar projected" style="height:95%"></div>
+            </div>
+            <div style="display:flex;gap:16px;margin-top:10px;">
+              <div style="display:flex;align-items:center;gap:6px;font-size:.68rem;color:rgba(255,255,255,.5);">
+                <div style="width:10px;height:3px;background:var(--gold);border-radius:2px;"></div>Actual
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;font-size:.68rem;color:rgba(255,255,255,.5);">
+                <div style="width:10px;height:3px;border:1px dashed rgba(255,255,255,.3);border-radius:2px;"></div>Projected
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE 4: ADVISORY ═══ -->
+<section id="svc-advisory" class="service-section">
+  <div class="container">
+    <div class="service-layout reverse">
+      <div class="service-text fade-in-right">
+        <span class="service-number">04</span>
+        <h2>Advisory Services</h2>
+        <p class="desc">Numbers tell a story — our advisors help you read it and act on it. We go beyond reporting to provide strategic insights that drive better decisions and accelerate growth.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>Business performance analysis</strong> — Deep-dive diagnostics to identify where you're winning and where value is leaking.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Cost optimization</strong> — Vendor contract reviews, spend audits, and margin improvement roadmaps.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>M&amp;A due diligence support</strong> — Financial analysis, data room prep, and quality-of-earnings support.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-left delay-2">
+        <div class="visual-panel visual-advisory">
+          <div style="color:rgba(255,255,255,.7);font-weight:600;font-size:.82rem;margin-bottom:16px;">Advisory Intelligence Map</div>
+          <div class="advisory-node-wrap">
+            <div class="advisory-center">🎯</div>
+            <div class="advisory-node">Cost Optimization</div>
+            <div class="advisory-node">Growth Strategy</div>
+            <div class="advisory-node">Risk Analysis</div>
+            <div class="advisory-node">M&amp;A Support</div>
+          </div>
+          <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.2);border-radius:8px;padding:12px;">
+              <div style="color:var(--gold-light);font-size:1.2rem;font-family:var(--font-display);line-height:1;margin-bottom:4px;">23%</div>
+              <div style="color:rgba(255,255,255,.5);font-size:.68rem;">Avg. cost reduction identified</div>
+            </div>
+            <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:12px;">
+              <div style="color:var(--white);font-size:1.2rem;font-family:var(--font-display);line-height:1;margin-bottom:4px;">2–4wk</div>
+              <div style="color:rgba(255,255,255,.5);font-size:.68rem;">Engagement turnaround</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE 5: PAYROLL ═══ -->
+<section id="svc-payroll" class="service-section">
+  <div class="container">
+    <div class="service-layout">
+      <div class="service-text fade-in-left">
+        <span class="service-number">05</span>
+        <h2>Payroll Services</h2>
+        <p class="desc">Payroll errors cost more than money — they cost trust. We manage your entire payroll cycle with precision and compliance, ensuring every employee is paid accurately and on time.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>Multi-state payroll processing</strong> — US domestic payroll across all 50 states, including complex multi-jurisdiction scenarios.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Payroll tax compliance</strong> — Federal, state, and local payroll tax calculations, withholdings, and filings.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Year-end filings</strong> — W-2, 1099, and other end-of-year forms prepared and filed on time.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-right delay-2">
+        <div class="visual-panel visual-payroll">
+          <div class="payroll-header-row">
+            <div class="payroll-title">Payroll Run — Oct 2025</div>
+            <div class="payroll-badge">✓ Processed</div>
+          </div>
+          <div class="payroll-employee">
+            <div class="payroll-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2)">JK</div>
+            <div>
+              <div class="payroll-emp-name">James Kowalski</div>
+              <div class="payroll-emp-role">Engineering Lead</div>
+            </div>
+            <div class="payroll-emp-amt">
+              <div class="payroll-emp-gross">$9,500</div>
+              <div class="payroll-emp-net">Net: $7,012</div>
+            </div>
+          </div>
+          <div class="payroll-employee">
+            <div class="payroll-avatar" style="background:linear-gradient(135deg,#f093fb,#f5576c)">SR</div>
+            <div>
+              <div class="payroll-emp-name">Sofia Rodriguez</div>
+              <div class="payroll-emp-role">Product Manager</div>
+            </div>
+            <div class="payroll-emp-amt">
+              <div class="payroll-emp-gross">$8,200</div>
+              <div class="payroll-emp-net">Net: $6,108</div>
+            </div>
+          </div>
+          <div class="payroll-employee">
+            <div class="payroll-avatar" style="background:linear-gradient(135deg,#4facfe,#00f2fe)">MT</div>
+            <div>
+              <div class="payroll-emp-name">Marcus Thompson</div>
+              <div class="payroll-emp-role">Sales Director</div>
+            </div>
+            <div class="payroll-emp-amt">
+              <div class="payroll-emp-gross">$10,800</div>
+              <div class="payroll-emp-net">Net: $7,890</div>
+            </div>
+          </div>
+          <div class="payroll-summary">
+            <div>
+              <div class="payroll-sum-label">Total Payroll Disbursed</div>
+              <div style="color:rgba(255,255,255,.4);font-size:.68rem;margin-top:2px;">14 employees · 2 contractors</div>
+            </div>
+            <div class="payroll-sum-val">$148.2K</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE 6: ANALYTICS ═══ -->
+<section id="svc-analytics" class="service-section">
+  <div class="container">
+    <div class="service-layout reverse">
+      <div class="service-text fade-in-right">
+        <span class="service-number">06</span>
+        <h2>Data &amp; Business Analytics</h2>
+        <p class="desc">Your financial data holds more insight than most businesses ever unlock. We transform raw numbers into visual dashboards and strategic intelligence that powers confident decisions.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>Executive financial dashboards</strong> — Power BI and custom dashboards delivering real-time visibility across your business.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>KPI design &amp; tracking</strong> — Define, measure, and monitor the metrics that matter most for your industry and stage.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Customer &amp; revenue analytics</strong> — LTV, CAC, churn, MRR/ARR tracking, and revenue segmentation.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-left delay-2">
+        <div class="visual-panel visual-analytics">
+          <div class="analytics-top">
+            <div class="analytics-kpi">
+              <div class="analytics-kpi-val">$2.1M</div>
+              <div class="analytics-kpi-lbl">ARR</div>
+              <div class="analytics-kpi-spark">
+                <div class="spark-bar" style="height:30%"></div>
+                <div class="spark-bar" style="height:45%"></div>
+                <div class="spark-bar" style="height:50%"></div>
+                <div class="spark-bar" style="height:65%"></div>
+                <div class="spark-bar" style="height:72%"></div>
+                <div class="spark-bar" style="height:85%;background:var(--gold-light)"></div>
+              </div>
+            </div>
+            <div class="analytics-kpi">
+              <div class="analytics-kpi-val">$3,240</div>
+              <div class="analytics-kpi-lbl">Avg. LTV</div>
+              <div class="analytics-kpi-spark">
+                <div class="spark-bar" style="height:55%"></div>
+                <div class="spark-bar" style="height:60%"></div>
+                <div class="spark-bar" style="height:58%"></div>
+                <div class="spark-bar" style="height:70%"></div>
+                <div class="spark-bar" style="height:78%"></div>
+                <div class="spark-bar" style="height:90%;background:var(--gold-light)"></div>
+              </div>
+            </div>
+          </div>
+          <div class="analytics-chart">
+            <div class="analytics-chart-title">Monthly Revenue Trend (USD)</div>
+            <svg class="analytics-line-svg" viewBox="0 0 340 70" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(13,148,136,0.3)"/>
+                  <stop offset="100%" stop-color="rgba(13,148,136,0)"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,60 L40,52 L80,48 L120,38 L160,32 L200,24 L240,18 L280,10 L320,6 L340,4 L340,70 L0,70 Z" fill="url(#lineGrad)"/>
+              <path d="M0,60 L40,52 L80,48 L120,38 L160,32 L200,24 L240,18 L280,10 L320,6 L340,4" fill="none" stroke="var(--gold-light)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="340" cy="4" r="4" fill="var(--gold-light)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICE 7: ADHOC ═══ -->
+<section id="svc-adhoc" class="service-section">
+  <div class="container">
+    <div class="service-layout">
+      <div class="service-text fade-in-left">
+        <span class="service-number">07</span>
+        <h2>Adhoc Projects &amp; Custom Engagements</h2>
+        <p class="desc">Sometimes you need expert finance support for a specific challenge — not a retainer. On-demand access to our full team for one-time, time-bound, or highly specialized work.</p>
+        <ul class="service-bullets">
+          <li><div class="bullet-check">✓</div><span><strong>Accounting system migrations</strong> — Seamless data migration between platforms (e.g., QuickBooks to Xero, legacy to cloud).</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Books clean-up projects</strong> — Untangle messy historical records and get your accounts back on track.</span></li>
+          <li><div class="bullet-check">✓</div><span><strong>Financial model builds</strong> — Custom three-statement models, pricing models, or unit economics frameworks.</span></li>
+        </ul>
+        <a href="#final-cta" class="btn btn-primary btn-sm">Talk to Us →</a>
+      </div>
+      <div class="service-visual fade-in-right delay-2">
+        <div class="visual-panel visual-adhoc">
+          <div style="color:rgba(255,255,255,.8);font-weight:600;font-size:.85rem;margin-bottom:24px;">Project Engagement Flow</div>
+          <div class="adhoc-steps">
+            <div class="adhoc-step">
+              <div class="adhoc-step-line">
+                <div class="adhoc-step-dot">1</div>
+                <div class="adhoc-step-connector"></div>
+              </div>
+              <div class="adhoc-step-body">
+                <div class="adhoc-step-title">Discovery Call</div>
+                <div class="adhoc-step-desc">We scope your project, define deliverables, and agree on timelines — typically within 48 hours.</div>
+              </div>
+            </div>
+            <div class="adhoc-step">
+              <div class="adhoc-step-line">
+                <div class="adhoc-step-dot">2</div>
+                <div class="adhoc-step-connector"></div>
+              </div>
+              <div class="adhoc-step-body">
+                <div class="adhoc-step-title">Team Assignment</div>
+                <div class="adhoc-step-desc">A dedicated specialist or team is assigned with relevant domain expertise for your exact need.</div>
+              </div>
+            </div>
+            <div class="adhoc-step">
+              <div class="adhoc-step-line">
+                <div class="adhoc-step-dot">3</div>
+                <div class="adhoc-step-connector"></div>
+              </div>
+              <div class="adhoc-step-body">
+                <div class="adhoc-step-title">Execution & Review</div>
+                <div class="adhoc-step-desc">Work is delivered in milestones with check-ins and a quality review gate before final delivery.</div>
+              </div>
+            </div>
+            <div class="adhoc-step">
+              <div class="adhoc-step-line">
+                <div class="adhoc-step-dot" style="background:linear-gradient(135deg,var(--gold),rgba(212,175,90,.7))">✓</div>
+              </div>
+              <div class="adhoc-step-body">
+                <div class="adhoc-step-title">Delivery & Handoff</div>
+                <div class="adhoc-step-desc">Clean, documented deliverables with a handoff session so your team can take it forward confidently.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE ═══ -->
+<section id="why-choose" class="section">
+  <div class="why-choose-bg"></div>
+  <div class="container">
+    <div class="why-choose-inner">
+      <div class="why-choose-header fade-in">
+        <div class="section-label">Quality Guarantee</div>
+        <h2>Why Choose Our Services</h2>
+        <p>Every engagement is underpinned by four non-negotiable commitments — the standards that define how we work with every client, every time.</p>
+      </div>
+      <div class="why-choose-grid">
+        <div class="wc-card fade-in delay-1">
+          <div class="wc-num">01</div>
+          <div class="wc-icon">✅</div>
+          <div class="wc-title">Uncompromising Accuracy</div>
+          <div class="wc-desc">Multi-level review processes and QA protocols ensure 99.8%+ accuracy across every deliverable. We check, then check again.</div>
+        </div>
+        <div class="wc-card fade-in delay-2">
+          <div class="wc-num">02</div>
+          <div class="wc-icon">🔐</div>
+          <div class="wc-title">Strict Confidentiality</div>
+          <div class="wc-desc">NDA-protected workflows, encrypted data transfer, and enterprise-grade security protocols safeguard every piece of your financial data.</div>
+        </div>
+        <div class="wc-card fade-in delay-3">
+          <div class="wc-num">03</div>
+          <div class="wc-icon">📐</div>
+          <div class="wc-title">Infinite Scalability</div>
+          <div class="wc-desc">From one founder to a 500-person operation — our model flexes to match your exact size, stage, and complexity. No friction, no delay.</div>
+        </div>
+        <div class="wc-card fade-in delay-4">
+          <div class="wc-num">04</div>
+          <div class="wc-icon">🎓</div>
+          <div class="wc-title">Deep Domain Expertise</div>
+          <div class="wc-desc">CPAs, CAs, CFAs, and finance MBAs with hands-on experience in US GAAP, IFRS, and multi-jurisdiction environments.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section id="final-cta" class="section">
+  <div class="final-cta-bg"></div>
+  <div class="container">
+    <div class="final-cta-inner fade-in">
+      <div class="section-label">Get Started Today</div>
+      <h2>Let's Build Your Finance Backbone</h2>
+      <p>You focus on building your business — we'll handle the numbers, the compliance, and the strategy behind them. Book a free 30-minute consultation with no obligation and no pitch decks.</p>
+      <div class="final-cta-actions">
+        <a href="mailto:hello@ableagerworks.com" class="btn btn-white">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Book a Free Consultation
+        </a>
+        <a href="ab-ledgerworks.html" class="btn btn-ghost-white">Back to Homepage</a>
+      </div>
+      <div class="final-cta-trust">
+        <div class="final-cta-trust-item">No long-term contracts</div>
+        <div class="final-cta-trust-item">Response within 24 hours</div>
+        <div class="final-cta-trust-item">Free initial assessment</div>
+        <div class="final-cta-trust-item">NDA signed upfront</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <!-- Company Info with Logo Text -->
+      <div>
+        <div class="footer-logo-text">
+          <div class="footer-logo-name">AB <span>LedgerWorks</span></div>
+          <div class="footer-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+        </div>
+        <p class="footer-brand-desc">Your offshore finance partner — delivering precision accounting, CFO-level advisory, and scalable financial solutions to US and global businesses.</p>
+        <div class="footer-social">
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="Twitter / X">𝕏</a>
+          <a href="#" title="Email">✉</a>
+        </div>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a></li>
+          <li><a href="services.html#svc-reporting">Financial Reporting</a></li>
+          <li><a href="services.html#svc-cfo">Virtual CFO</a></li>
+          <li><a href="services.html#svc-payroll">Payroll Services</a></li>
+          <li><a href="services.html#svc-analytics">Business Analytics</a></li>
+          <li><a href="services.html#svc-advisory">Advisory Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-envelope contact-icon"></i>
+          <a href="mailto:hello@ableagerworks.com">hello@ableagerworks.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-whatsapp contact-icon"></i>
+          <a href="https://wa.me/" target="_blank">+1 (XXX) XXX-XXXX</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-map-pin contact-icon"></i>
+          <span>Surat, India</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 AB LedgerWorks. All rights reserved.</div>
+      <div class="footer-credit">Made by <a href="https://www.jddigitalweb.in/" target="_blank">JDDigitalWeb</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('scrollProgress').style.width = pct + '%';
+  });
+
+  // Fade-in observer
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => io.observe(el));
+
+  // Mobile Menu Toggle
+  function toggleMenu() {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.classList.toggle('active');
+    mobileMenu.classList.toggle('active');
+  }
+
+  // Services Dropdown Toggle (Mobile)
+  function toggleServicesDropdown(event) {
+    event.stopPropagation();
+    const dropdown = document.getElementById('servicesDropdown');
+    dropdown.classList.toggle('active');
+    const btn = event.currentTarget;
+    const arrow = btn.querySelector('.mobile-arrow');
+    if (arrow) arrow.style.transform = dropdown.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+  }
+
+  // Close mobile menu when clicking outside
+  document.addEventListener('click', function(event) {
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const navbar = document.getElementById('navbar');
+    if (!navbar.contains(event.target) && !mobileMenu.contains(event.target) && mobileMenu.classList.contains('active')) {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('active');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

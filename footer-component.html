@@ -1,0 +1,236 @@
+<!-- ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+     AB LEDGERWORKS FOOTER COMPONENT
+     Copy this entire section into your new pages. It includes:
+     • Complete footer styling (responsive design)
+     • All 4 footer columns (Company, Services, Company Links, Contact)
+     • Font Awesome icons for contact info
+     • Footer bottom with copyright and credit
+     ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AB LedgerWorks — Your Extended Global Team</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ═══════════════════════════════════════════════
+       DESIGN TOKENS — derived from the AB LedgerWorks logo
+       Navy:  #1B2C5E  (the deep "A" letterform blue)
+       Gold:  #C9A84C  (the warm "B" letterform gold)
+       Silver:#8C9BB5  (the wordmark grey)
+       White, Off-white, Light greys for backgrounds
+    ═══════════════════════════════════════════════ */
+    :root {
+      /* Core palette */
+      --navy:         #1B2C5E;
+      --navy-deep:    #111E42;
+      --navy-mid:     #213570;
+      --navy-light:   #2B4494;
+      --gold:         #C9A84C;
+      --gold-light:   #DFC070;
+      --gold-dark:    #A8882E;
+      --gold-glow:    rgba(201,168,76,0.15);
+      --gold-glow-md: rgba(201,168,76,0.25);
+      --silver:       #8C9BB5;
+      --silver-light: #B8C4D8;
+
+      /* Neutrals */
+      --white:        #FFFFFF;
+      --off-white:    #F7F8FC;
+      --grey-50:      #F4F6FA;
+      --grey-100:     #EDF0F7;
+      --grey-200:     #D8DDEC;
+      --grey-300:     #B8C2D8;
+      --grey-400:     #8C9BB5;
+      --grey-600:     #4A5578;
+      --grey-800:     #2A3355;
+
+      /* Typography */
+      --font-display: 'Inter', system-ui, sans-serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+
+      /* Shadows */
+      --shadow-sm:    0 1px 4px rgba(27,44,94,0.08);
+      --shadow-md:    0 4px 20px rgba(27,44,94,0.14);
+      --shadow-lg:    0 12px 40px rgba(27,44,94,0.20);
+      --shadow-gold:  0 8px 30px rgba(201,168,76,0.30);
+      --shadow-card:  0 2px 12px rgba(27,44,94,0.10);
+
+      /* Shape */
+      --radius:       12px;
+      --radius-lg:    20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── UTILITY ─── */
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* ═══════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════ */
+    footer {
+      background: var(--navy-deep); padding: 72px 0 32px;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    
+    /* Footer Logo Text */
+    .footer-logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .footer-logo-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+    .footer-logo-name span {
+      color: var(--gold);
+    }
+    .footer-logo-tagline {
+      font-size: 0.5rem;
+      color: var(--grey-400);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      line-height: 1;
+    }
+    
+    .footer-brand-desc { color: rgba(255,255,255,0.45); font-size: 0.84rem; line-height: 1.75; max-width: 280px; margin-bottom: 28px; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.15);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem;
+      transition: all 0.25s;
+    }
+    .footer-social a:hover { background: var(--gold); border-color: var(--gold); color: var(--navy-deep); }
+    .footer-col-title { color: var(--white); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.45); font-size: 0.84rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold-light); }
+    
+    /* Contact Items with Font Awesome Icons */
+    .footer-contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .contact-icon { 
+      color: var(--gold);
+      flex-shrink: 0;
+      font-size: 1rem;
+      width: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-contact-item span, .footer-contact-item a { color: rgba(255,255,255,0.65); font-size: 0.84rem; line-height: 1.5; text-decoration: none; transition: color 0.2s; }
+    .footer-contact-item a:hover { color: var(--gold-light); }
+    
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 28px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+    .footer-credit { color: rgba(255,255,255,0.3); font-size: 0.78rem; }
+    .footer-credit a { color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+    .footer-credit a:hover { color: var(--gold-light); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-brand-desc { max-width: 100%; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <!-- Company Info with Logo Text -->
+      <div>
+        <div class="footer-logo-text">
+          <div class="footer-logo-name">AB <span>LedgerWorks</span></div>
+          <div class="footer-logo-tagline">YOUR EXTENDED GLOBAL TEAM</div>
+        </div>
+        <p class="footer-brand-desc">Your offshore finance partner — delivering precision accounting, CFO-level advisory, and scalable financial solutions to US and global businesses.</p>
+        <div class="footer-social">
+          <a href="#" title="LinkedIn">in</a>
+          <a href="#" title="Twitter / X">𝕏</a>
+          <a href="#" title="Email">✉</a>
+        </div>
+      </div>
+
+      <!-- Services Column -->
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="services.html#svc-bookkeeping">Bookkeeping & Accounting</a></li>
+          <li><a href="services.html#svc-reporting">Financial Reporting</a></li>
+          <li><a href="services.html#svc-cfo">Virtual CFO</a></li>
+          <li><a href="services.html#svc-payroll">Payroll Services</a></li>
+          <li><a href="services.html#svc-analytics">Business Analytics</a></li>
+          <li><a href="services.html#svc-advisory">Advisory Services</a></li>
+        </ul>
+      </div>
+
+      <!-- Company Column -->
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-envelope contact-icon"></i>
+          <a href="mailto:hello@ableagerworks.com">hello@ableagerworks.com</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-brands fa-whatsapp contact-icon"></i>
+          <a href="https://wa.me/" target="_blank">+1 (XXX) XXX-XXXX</a>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fa-solid fa-map-pin contact-icon"></i>
+          <span>Surat, India</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 AB LedgerWorks. All rights reserved.</div>
+      <div class="footer-credit">Made by <a href="https://www.jddigitalweb.in/" target="_blank">JDDigitalWeb</a></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
